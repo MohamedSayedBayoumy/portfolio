@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohamed Sayed Bayoumi | Flutter Developer</title>
+  <title>Mohamed Sayed Bayoumi | Senior Flutter & Product Engineer</title>
   <meta name="description"
-    content="Portfolio of Mohamed Sayed Bayoumy, Flutter Developer with 3+ years of experience delivering secure, production-grade Android and iOS applications." />
+    content="Portfolio of Mohamed Sayed Bayoumi, Senior Flutter Engineer with 4+ years of experience building end-to-end B2B and B2C mobile, web, and desktop products (+180K downloads)." />
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
 
@@ -201,12 +201,6 @@
       box-shadow: 0 12px 30px rgba(255, 255, 255, .08);
     }
 
-    /* .lang-btn{
-      color:rgba(238,244,255,.88);
-      border-inline-start:1px solid rgba(255,255,255,.08);
-      border-radius:0;
-      padding-inline-start:16px;
-    } */
     .nav-link {
       font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
       font-weight: 500;
@@ -331,7 +325,8 @@
       color: var(--muted);
       margin: 0;
       max-width: 62ch;
-      font-size: 17px
+      font-size: 17px;
+      line-height: 1.65;
     }
 
     .hero-cta {
@@ -342,7 +337,6 @@
       margin-top: 26px
     }
 
-    /* Phone pill container */
     .phone-pill {
       display: inline-flex;
       align-items: center;
@@ -398,7 +392,7 @@
 
     .copy-btn:hover {
       background: rgba(118, 240, 209, .1);
-      color: var(--accent);
+      color: var(--primary-2);
     }
 
     .copy-btn:active {
@@ -411,7 +405,6 @@
       pointer-events: none;
     }
 
-    /* Toast notification */
     .copy-toast {
       position: fixed;
       bottom: 32px;
@@ -419,7 +412,7 @@
       transform: translateX(-50%) translateY(20px);
       background: rgba(14, 24, 40, .96);
       border: 1px solid rgba(118, 240, 209, .35);
-      color: var(--accent);
+      color: var(--primary-2);
       padding: 11px 24px;
       border-radius: 50px;
       font-size: .84rem;
@@ -432,7 +425,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       white-space: nowrap;
-      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
     }
 
     .copy-toast.show {
@@ -463,7 +456,7 @@
     }
 
     .production-card small {
-      max-width: 30ch
+      max-width: 34ch
     }
 
     .mini-card strong {
@@ -754,7 +747,7 @@
     }
 
     .skill-column {
-      width: min(290px, 78vw);
+      width: min(300px, 78vw);
       padding: 22px;
       border-radius: 24px;
       background: rgba(255, 255, 255, .045);
@@ -865,7 +858,8 @@
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      color: #dbe5fa
+      color: #dbe5fa;
+      line-height: 1.65;
     }
 
     .point i {
@@ -873,7 +867,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--primary-2);
-      margin-top: 10px;
+      margin-top: 9px;
       flex: 0 0 auto
     }
 
@@ -907,7 +901,8 @@
 
     .project-desc {
       color: #dbe6ff;
-      margin: 0 0 18px
+      margin: 0 0 18px;
+      line-height: 1.6;
     }
 
     .project-links {
@@ -1027,7 +1022,6 @@
       padding: 18px 22px
     }
 
-
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -1038,7 +1032,6 @@
       opacity: 1;
       transform: none
     }
-
 
     @media (max-width: 980px) {
 
@@ -1200,7 +1193,6 @@
       }
     }
 
-
     .whatsapp-float {
       position: fixed;
       right: 22px;
@@ -1324,7 +1316,7 @@
               <span id="heroLine1">Hi, I'm</span><br />
               <span class="gradient-text" id="heroName">Mohamed Sayed Bayoumi</span>
             </h1>
-            <div class="hero-role" id="heroRole">Flutter Developer crafting polished mobile experiences.</div>
+            <div class="hero-role" id="heroRole">Senior Flutter Engineer | Product Engineer</div>
             <p class="hero-summary" id="heroSummary"></p>
 
             <div class="hero-cta">
@@ -1336,21 +1328,23 @@
 
             <div class="mini-grid">
               <div class="mini-card">
-                <strong id="stat1Value">3+</strong>
+                <strong id="stat1Value">4+</strong>
                 <span id="stat1Label">Years of Experience</span>
               </div>
               <div class="mini-card production-card">
-                <strong id="stat3Value">+10</strong>
-                <span id="stat3Label">Production apps delivered</span>
-                <small id="stat3Meta">ecommerce · fintech · internal system management · websites</small>
+                <strong id="stat3Value">180K+</strong>
+                <span id="stat3Label">Combined App Downloads</span>
+                <small id="stat3Meta">Transportation · EdTech · E-commerce · Workforce Management · B2B
+                  Hospitality</small>
               </div>
             </div>
           </div>
 
           <div class="hero-visual" aria-hidden="true">
-            <img class="hero-cutout"
-              src="assets/images/hero-portrait.webp"
-              alt="Mohamed Sayed Bayoumy portrait" />
+            <!-- احتفظ بسطر الـ img القديم بتاعك اللي فيه كود الـ base64 هنا -->
+            <img class="hero-cutout" src="assets/images/hero-portrait.webp" alt="Mohamed Sayed Bayoumy portrait" />
+            src="PASTE_YOUR_BASE64_IMAGE_HERE"
+            alt="Mohamed Sayed Bayoumi portrait" />
           </div>
         </div>
       </div>
@@ -1432,12 +1426,14 @@
             <div class="hero-cta">
               <a class="solid-btn" href="mailto:mohamedsayedbayoumy639@gmail.com">mohamedsayedbayoumy639@gmail.com</a>
               <div class="phone-pill">
-                <a class="phone-pill-link" href="https://wa.me/201114205280" target="_blank" rel="noreferrer" id="phoneLink" aria-label="Chat on WhatsApp">+20 111 420 5280</a>
+                <a class="phone-pill-link" href="https://wa.me/201114205280" target="_blank" rel="noreferrer"
+                  id="phoneLink" aria-label="Chat on WhatsApp">+20 111 420 5280</a>
                 <span class="phone-pill-divider" aria-hidden="true"></span>
                 <button class="copy-btn" id="copyPhoneBtn" aria-label="Copy phone number" title="Copy phone number">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>
                 </button>
               </div>
@@ -1456,8 +1452,8 @@
     <div class="container">
       <div class="glass footer-card reveal">
         <div>
-          <strong id="footerName">Mohamed Sayed Bayoumy</strong>
-          <div class="muted" id="footerRole">Flutter Developer — Android & iOS</div>
+          <strong id="footerName">Mohamed Sayed Bayoumi</strong>
+          <div class="muted" id="footerRole">Senior Flutter Engineer | Product Engineer</div>
         </div>
         <a class="ghost-btn" href="#home" id="backTop">Back to top</a>
       </div>
@@ -1483,133 +1479,115 @@
         statusPill: 'Available for new opportunities',
         locationPill: 'Remote • Hybrid • On-site',
         heroLine1: "Hi, I'm",
-        heroRole: 'Senior Flutter Engineer | System Design | Product Ownership',
-        heroSummary: 'Senior Flutter Engineer with 4+ years of experience building and scaling B2B and B2C mobile products. Backed by Product Ownership training, I bridge the gap between business requirements and technical execution, owning the full lifecycle from system architecture to deploying secure applications with 180,000+ combined downloads.',
+        heroRole: 'Senior Flutter Engineer | Product Engineer',
+        heroSummary: 'Senior Flutter Engineer with 4+ years of experience building end-to-end B2B and B2C mobile, web, and desktop products (180K+ downloads) across transportation, EdTech, e-commerce, and workforce management sectors. I bridge the gap between product planning and technical execution: from analyzing PRDs to eliminate technical gaps and assumptions, to documenting ADRs and TDDs, conducting STRIDE Threat Modeling, and enforcing OWASP MASVS-L2 standards (e.g., mTLS pinning).',
         primaryCta: 'Explore Projects',
         secondaryCta: "Let's Talk",
         linkedinCta: 'LinkedIn',
         stat1Value: '4+', stat1Label: 'Years of Experience',
         stat3Value: '180K+', stat3Label: 'Combined App Downloads',
-        stat3Meta: 'Transportation · FinTech · B2B Hospitality · E-commerce · Education',
+        stat3Meta: 'Transportation · EdTech · E-commerce · Workforce Management · B2B Hospitality',
         aboutTitle: 'About',
         aboutIntro: '',
-        aboutBody: `<p class="about-lead">Senior Flutter Developer with 4+ years of experience shipping production Android and iOS apps exceeding 180,000+ combined downloads.</p><p class="about-hook">I take ownership of the full software lifecycle—from database modeling (ERDs) and system architecture to writing testable code, conducting STRIDE-based security reviews, and managing CI/CD pipelines.</p><strong class="about-subtitle">Core Engineering Focus</strong><div class="about-stack"><div class="about-item"><strong>Security & Integrations</strong><span>Implemented enterprise-grade security practices including mTLS Pinning, STRIDE Threat Modeling, JWT Refresh-Token handling, Play Integrity, App Attest, and secure local storage.</span></div><div class="about-item"><strong>Performance Optimization</strong><span>Engineered 90% performance improvements in core flows by profiling bottlenecks via Flutter DevTools, managing memory caching, Dart isolates, and DPR-based image sizing.</span></div><div class="about-item"><strong>Real-Time & Architecture</strong><span>Built real-time features using WebSockets, Push-to-Talk, and Mapbox SDK. Structured maintainable codebases using Clean Architecture, BLoC/Cubit, GetX, and scalable GitFlow workflows.</span></div><div class="about-item"><strong>Quality & Release Ownership</strong><span>Built automated Integration Testing pipelines using Patrol and Firebase Test Lab. Reduced release build sizes from 300MB to 30MB via R8 optimization, and managed end-to-end releases on App Store, Google Play, and Huawei AppGallery.</span></div></div>`, highlights: [],
+        aboutBody: `<p class="about-lead">Senior Flutter Engineer with 4+ years of experience shipping production mobile, web, and desktop applications exceeding 180,000+ combined downloads.</p><p class="about-hook">I take ownership of the full software lifecycle—from analyzing PRDs, collaborating on database ERDs and system UMLs, and authoring ADRs/TDDs to conducting STRIDE Threat Modeling, enforcing OWASP MASVS-L2 security, and mentoring engineering teams.</p><strong class="about-subtitle">Core Engineering Focus</strong><div class="about-stack"><div class="about-item"><strong>Product & Architecture Ownership</strong><span>Bridging product planning and technical execution by analyzing PRDs to eliminate assumptions, documenting Architecture Decision Records (ADRs) and Technical Design Documents (TDDs), collaborating on backend ERDs/UMLs, and building offline-first architectures with Sync Engines, Workmanager, BLoC/Cubit, Riverpod, and GetX.</span></div><div class="about-item"><strong>High-Performance & Rendering</strong><span>Architected a Cache Validation Pipeline (Stale-While-Revalidate, cache seeding, cursor-based pagination) slashing core screen load times from 3s to 10ms. Optimized Mapbox rendering via marker clustering, GeoJSON, partial rendering (batching and frame throttling), and data buffering. Achieved 60 FPS across desktop, web, and mobile by profiling UI/Raster threads and eliminating redundant rebuilds.</span></div><div class="about-item"><strong>Security & OWASP MASVS-L2</strong><span>Enforced enterprise-grade security practices including mTLS Pinning, STRIDE Threat Modeling, JWT Refresh-Token handling, Play Integrity, App Attest, Biometric authentication, and encrypted local storage.</span></div><div class="about-item"><strong>Team Mentorship & Release Pipelines</strong><span>Mentored developers via 1-on-1 sessions, streamlined on-boarding with environment setup guides and troubleshooting FAQs, and conducted business-driven PR reviews. Built automated Patrol & Firebase Test Lab integration pipelines, reduced Android release sizes from 300MB to 30MB via R8, and managed end-to-end releases across App Store, Google Play, and Huawei AppGallery.</span></div></div>`,
+        highlights: [],
         skillsTitle: 'Skills',
         skillsIntro: '',
         skills: [
-          { title: 'Architecture & Design', rows: ['Clean Architecture', 'System Design & ERD', 'MVVM', 'SOLID Principles', 'Product Ownership'] },
-          { title: 'State Management', rows: ['BLoC/Cubit', 'GetX', 'Provider', 'Riverpod'] },
-          { title: 'API & Real-Time', rows: ['REST APIs', 'WebSockets', 'Mapbox SDK (Live Tracking)', 'Agora', 'GraphQL'] },
-          { title: 'Security & Auth', rows: ['mTLS Pinning', 'STRIDE Threat Modeling', 'JWT (Refresh Tokens)', 'Play Integrity & App Attest', 'Secure Storage', 'Biometric'] },
-          { title: 'Performance & Local Data', rows: ['Flutter DevTools', 'Memory Optimization', 'Dart Isolates', 'Hive', 'SQLite'] },
-          { title: 'Testing & QA', rows: ['Patrol (Integration)', 'Mocktail', 'FakeAsync', 'Unit & Widget Testing'] },
-          { title: 'CI/CD & Release', rows: ['Fastlane', 'Codemagic', 'App Store Connect', 'Google Play Console', 'Huawei AppGallery'] },
-          { title: 'Tools & Workflow', rows: ['Git (GitHub/GitLab)', 'Agile/Scrum', 'Code Reviews', 'Firebase (Crashlytics, FCM)'] }
+          { title: 'Languages & Core', rows: ['Dart', 'C#', 'Object-Oriented Programming (OOP)', 'Flutter SDK (Mobile, Web, Desktop)'] },
+          { title: 'System Design & Product', rows: ['System Architecture & UML', 'Database ERDs', 'Product Ownership (PRD Analysis)', 'ADRs & TDD Documentation', 'Agile/Scrum & Business PR Reviews'] },
+          { title: 'Architecture & State Management', rows: ['Clean Architecture & MVVM', 'Offline-First & Workmanager', 'Sync Engines & Conflict Resolution', 'BLoC / Cubit', 'Riverpod, GetX & Provider'] },
+          { title: 'Performance & Caching', rows: ['Cache Validation Pipeline (SWR)', 'Cache Seeding & Cursor Pagination', 'UI/Raster Thread Profiling (60 FPS)', 'Dart Isolates & Memory Caching', 'Hive & SQLite Local Storage'] },
+          { title: 'API, Maps & Real-Time', rows: ['Mapbox SDK (Clustering, GeoJSON)', 'Partial Rendering (Batching/Throttling)', 'REST APIs & GraphQL', 'WebSockets, Agora & Pusher', 'Firebase & OneSignal'] },
+          { title: 'Security & Authentication', rows: ['OWASP MASVS-L2 Standards', 'mTLS Pinning', 'STRIDE Threat Modeling', 'JWT (Refresh-Token Handling)', 'Play Integrity, App Attest & Biometric'] },
+          { title: 'Testing & Quality Assurance', rows: ['Patrol (Integration Testing)', 'Firebase Test Lab', 'Unit & Widget Testing', 'Mocktail & FakeAsync'] },
+          { title: 'CI/CD & Release', rows: ['Fastlane & Codemagic', 'Git (GitHub/GitLab) & Flavors', 'App Store Connect', 'Google Play Console', 'Huawei AppGallery'] }
         ],
         experienceTitle: 'Experience',
         experienceIntro: 'Track record of delivering scalable architectures, mentoring teams, and maintaining production stability.',
         experience: [
           {
-            role: 'Flutter Developer',
-            company: 'iNote Technology',
-            meta: 'Hybrid • Full-time',
+            role: 'Senior Flutter Engineer',
+            company: 'iNote',
+            meta: 'Egypt, Maadi • Hybrid • Full-time',
             period: 'AUG 2025 – Present',
             points: [
-              'Maintained and scaled production Flutter apps with downloads reaching 100K+.',
-              'Mentored junior developers through PR reviews, task breakdown, and code feedback.',
-              'Improved app performance by over 90% in measured flows by profiling bottlenecks, reducing unnecessary rebuilds, and managing memory caching.',
-              'Refactored legacy Flutter projects to improve code quality, maintainability, and feature structure.',
-              'Managed Android, iOS, and Huawei AppGallery releases, covering build preparation and store submissions.',
-              'Awarded Top Achiever for ownership across complex Flutter delivery, refactoring, and release work.'
+              'Maintained production mobile apps reaching 180K+ downloads.',
+              'Collaborated with backend teams on database ERDs and system UMLs to establish a resilient and scalable system.',
+              'Conducted PR reviews driven by business context and value, ensuring technical implementations strictly align with the core business flow.',
+              'Mentored team members through 1-on-1 sessions and streamlined the on-boarding process by creating environment setup documentation and FAQs for recurring issues.',
+              'Built a centralized Master Tracker managing foreground/background states and applying event throttling to optimize battery consumption and maintain real-time accuracy.',
+              'Optimized Mapbox performance through marker clustering, GeoJSON, partial rendering (batching and frame throttling), and data buffering, eliminating UI lag during heavy data loads.',
+              'Improved app performance by over 90% in measured flows by profiling bottlenecks, reducing unnecessary rebuilds, implementing reusable components, and applying memory caching and DPR-based image sizing.',
+              'Managed Android, iOS, and Huawei AppGallery releases, covering build preparation, store submissions, post-release fixes, and production support.'
             ]
           },
           {
             role: 'Flutter Developer',
             company: 'Softlock',
-            meta: 'Remote • Contract',
+            meta: 'Egypt • Remote • Full-time (Contract)',
             period: 'JAN 2025 – AUG 2025',
             points: [
-              'Built and shipped the Monglish Flutter education app from scratch, scaling it to 1,000+ student downloads.',
-              'Architected a Cache Validation Pipeline to eliminate API dependent UI blocking, reducing core screen load times from 3s to 10ms.',
-              'Collaborated with backend, QA, and UI/UX teams in Agile/Scrum sprints, conducting planning, stand-ups, and retros to validate acceptance criteria and resolve production issues.'
+              'Built and shipped the Monglish Education app from scratch, reaching 3,000+ downloads.',
+              'Architected a Cache Validation Pipeline utilizing Stale-While-Revalidate, cache seeding, and cursor-based pagination, eliminating UI blocking and reducing core screen load times from 3s to 10ms.',
+              'Collaborated with backend, QA, and UI/UX teams in Agile/Scrum sprints, conducting planning, standups, and retros to validate acceptance criteria and resolve production issues.'
             ]
           },
           {
             role: 'Flutter Developer',
             company: 'StartTech',
-            meta: 'Remote • Full-time',
+            meta: 'UAE • Remote • Full-time',
             period: 'DEC 2023 – JAN 2025',
             points: [
-              'Built and maintained production Flutter applications across sports booking, e-commerce, and B2B hospitality domains.',
-              'Reduced recurring production issues by 40% by tracing crashes in Crashlytics and profiling slow flows with Flutter DevTools.',
-              'Reduced Android release build size from 300 MB to 30 MB using R8 optimization, debug symbol stripping, and dependency cleanup.',
-              'Engineered real-time features using WebSockets and implemented mTLS pinning with JWT refresh-token handling for secure B2B sessions.',
-              'Built an automated Integration Testing pipeline using Patrol and Firebase Test Lab to execute core flows on virtual devices.',
-              'Refactored 4+ core modules and implemented Cache Validation Patterns to improve maintainability.'
+              'Built and maintained sports booking, B2B hospitality, and e-commerce flows in production Flutter apps with 5K+ downloads.',
+              'Reduced recurring production issues by 40% by tracing crashes in Crashlytics, profiling slow flows with Flutter DevTools, and validating fixes through QA reports.',
+              'Reduced Android release build size from 300 MB to 30 MB using R8, stripped debug symbols, tree-shaken icons, and dependency cleanup.',
+              'Fixed release-blocking issues and optimized app responsiveness using Flutter DevTools.'
             ]
           },
           {
             role: 'Flutter Developer',
             company: 'Trinavo',
-            meta: 'Remote • Full-time to Part-time',
+            meta: 'UAE • Remote • Full-time',
             period: 'FEB 2023 – MAR 2024',
             points: [
-              'Engineered and delivered multiple diverse client applications in a fast-paced Software House environment.',
-              'Stabilized the "SpareGO" production app (10K+ downloads) by refactoring core user flows and enforcing team-wide engineering standards.',
-              'Integrated REST APIs with robust error handling, pagination, and secure communication practices.',
-              'Facilitated a seamless technical handover during the final transition phase to ensure complete project stability.'
+              'Engineered multiple client applications in a Software House environment, notably stabilizing the "SpareGO" app (10K+ downloads) by refactoring core flows, integrating robust REST APIs, and enforcing engineering standards.',
+              'Built a Windows POS and Web dashboard with an offline-first architecture, using Workmanager for background sync to prevent checkout failures.',
+              'Achieved 60 FPS across desktop, web, and mobile applications by profiling UI/Raster threads and eliminating redundant widget rebuilds.'
             ]
           }
         ],
         projectsTitle: 'Featured Delivery',
-        projectsIntro: 'Production systems across transportation, B2B hospitality, education, and e-commerce.',
+        projectsIntro: 'Production systems across transportation, workforce management, B2B hospitality, EdTech, and e-commerce.',
         projects: [
           {
             kicker: 'Passenger Transportation',
             title: 'Super Jet',
-            badge: '100K+ downloads',
-            desc: 'Production passenger transportation app for intercity bus booking, ticketing, payments, and trip management across Android and iOS.',
+            badge: '180K+ downloads',
+            desc: 'Production passenger transportation app for intercity bus booking, seat selection, ticketing, payments, and cancellations across Android and iOS.',
             highlights: [
-              'Worked on core travel flows including trip search, booking, seat selection, ticket handling, cancellation, user profile, and payment flows.',
-              'Integrated Vodafone Cash payment support and maintained checkout-related mobile flows for real passenger booking activity.',
-              'Handled Android and iOS release delivery, including build preparation, store submissions, production fixes, and post-release support.',
-              'Improved existing production features through bug fixing, refactoring, API integration, notifications, Crashlytics monitoring, and app stability work.'
+              'Maintained and optimized core booking flows for 180K+ users, covering trip search, seat selection, payments (including Vodafone Cash), and cancellations.',
+              'Implemented an Exponential Backoff strategy for API retry mechanisms, ensuring a seamless user experience during network instability while preventing backend server overload.',
+              'Handled Android and iOS store submissions, release delivery, and post-release debugging using Firebase Crashlytics.'
             ],
-            tags: ['Flutter', 'Transportation', 'Booking', 'Payments', 'REST APIs', 'Notifications', 'Crashlytics', 'Android Release', 'iOS Release'],
+            tags: ['Flutter', 'Transportation', 'Exponential Backoff', 'Payments', 'REST APIs', 'Crashlytics', 'Android & iOS Releases'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.superjet.app&hl=en_US' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/superjet-%D8%B3%D9%88%D8%A8%D8%B1%D8%AC%D9%8A%D8%AA/id6751532907' }
             ]
           },
           {
-            kicker: 'Sports Booking',
-            title: 'SPOR Qatar',
-            badge: '5K+ downloads',
-            desc: 'Qatar-based sports booking app for football fields and club sports activities, with daily active users booking facilities, managing schedules, and tracking reservation status.',
-            highlights: [
-              'Built and maintained booking flows for football fields and club sports activities, including availability, calendar-based selection, booking status, and user reservation history.',
-              'Implemented checkout flow through payment WebView integration to support paid sports reservations inside the mobile app.',
-              'Worked on approval-related flows, user booking history, and production fixes supporting 200–500 daily active users.',
-              'Used GetX-based state management with API integration, routing, error handling, and release support across Android and iOS.'
-            ],
-            tags: ['Flutter', 'GetX', 'Sports Booking', 'Reservations', 'Calendar', 'Payment WebView', 'REST APIs', 'Android Release', 'iOS Release'],
-            links: [
-              { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en_US' },
-              { label: 'Apple Store', href: 'https://apps.apple.com/us/app/spor-qatar/id1637054336' }
-            ]
-          },
-          {
-            kicker: 'Recruitment Platform',
+            kicker: 'Workforce & Recruitment Platform',
             title: 'R7',
             badge: 'Saudi Arabia',
-            desc: 'Production recruitment platform built for real-time communication, secure integrations, and location-driven attendance workflows.',
+            desc: 'Production recruitment and workforce management platform built for high-frequency live tracking, real-time communication, and secure attendance workflows.',
             highlights: [
-              'Integrated secure REST APIs with retries and GraphQL queries and mutations, robust error handling, and JWT-based authentication with refresh tokens.',
-              'Implemented SSL/TLS pinning to secure sensitive API traffic and support a stronger mobile security posture.',
-              'Delivered real-time features including push-to-talk voice, live location streaming, geofencing-based attendance, and background location tracking.',
-              'Added App Attest and Play Integrity checks to detect tampered environments and harden authentication flows.'
+              'Built a centralized Master Tracker managing foreground/background states and applying event throttling to optimize battery consumption and maintain real-time accuracy.',
+              'Optimized Mapbox performance through marker clustering, GeoJSON, partial rendering (batching and frame throttling), and data buffering, eliminating UI lag during heavy data loads.',
+              'Delivered real-time features including Push-to-Talk voice, live location streaming, and geofencing-based attendance.',
+              'Enforced SSL/TLS pinning, App Attest, Play Integrity checks, and JWT refresh-token handling to harden authentication and API traffic.'
             ],
-            tags: ['Clean Architecture', 'Cubit', 'REST APIs', 'graphql_flutter', 'FCM', 'go_router', 'Google Maps', 'Geofencing', 'WebSockets', 'Agora', 'Background Location', 'Fastlane', 'Codemagic'],
+            tags: ['Clean Architecture', 'Cubit', 'Mapbox SDK', 'GeoJSON & Clustering', 'Master Tracker', 'WebSockets', 'Agora', 'Geofencing', 'Play Integrity & App Attest', 'Fastlane & Codemagic'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.recruitment.r7' },
               { label: 'Apple Store', href: 'https://apps.apple.com/eg/app/recuirementseven/id1672943116' },
@@ -1617,17 +1595,17 @@
             ]
           },
           {
-            kicker: 'Hotel Management System',
+            kicker: 'B2B Hospitality App',
             title: 'TDH',
-            badge: 'Internal Product',
-            desc: 'Internal hotel management system focused on reliability, security, local data flows, and smooth performance in daily operations.',
+            badge: '2K+ downloads',
+            desc: 'Enterprise B2B hotel management system focused on real-time communication, location tracking, OWASP MASVS-L2 security, and automated integration testing.',
             highlights: [
-              'Implemented local notification flows using flutter_local_notifications to support reminders, status updates, and user re-engagement.',
-              'Integrated biometric authentication using device-native verification to strengthen mobile security.',
-              'Used Dart Isolates and Flutter DevTools profiling to prevent UI thread blocking and maintain smooth performance.',
-              'Implemented local persistence using SQLite and Hive to support caching, offline access, and reliable mobile data flows.'
+              'Built real-time communication and location tracking using WebSockets, Push-to-Talk, and geofencing.',
+              'Implemented mTLS pinning, biometric authentication, and JWT refresh-token handling for production login and session flows.',
+              'Built an automated Integration Testing pipeline using Patrol and Firebase Test Lab to execute core flows on virtual devices before staging releases.',
+              'Used Dart Isolates, SQLite, and Hive to prevent UI thread blocking and maintain reliable offline-capable data flows.'
             ],
-            tags: ['Clean Architecture', 'Cubit', 'REST APIs', 'Hive', 'Secure Storage', 'Dart Isolates', 'Crashlytics', 'SQLite'],
+            tags: ['Clean Architecture', 'Cubit', 'WebSockets', 'Push-to-Talk', 'Geofencing', 'mTLS Pinning', 'Patrol', 'Firebase Test Lab', 'Dart Isolates'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.starttech.tdh' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/teamstream/id6748911105' },
@@ -1635,17 +1613,17 @@
             ]
           },
           {
-            kicker: 'English Learning Platform',
+            kicker: 'EdTech & Student Learning App',
             title: 'Monglish',
-            badge: '500+ downloads',
-            desc: 'Private learning platform built for enrolled students with authenticated access, real-time communication, reliable content delivery, and offline-friendly assignment workflows.',
+            badge: '3K+ downloads',
+            desc: 'EdTech learning platform built from scratch with a high-performance Cache Validation Pipeline, real-time group chat, and offline-first study workflows.',
             highlights: [
-              'Built and shipped a private learning app for enrolled students with authenticated access and no public sign-up, reaching 500+ downloads.',
-              'Built real-time chat using WebSockets with a dedicated BLoC module and clear upload and download progress indicators.',
-              'Delivered real-time tracking using WebSockets, improving update latency and user responsiveness.',
-              'Implemented offline-first autosave for assignments with local persistence and a sync-ready structure to help prevent data loss.'
+              'Built and shipped the Monglish Education app from scratch, reaching 3,000+ downloads.',
+              'Architected a Cache Validation Pipeline utilizing Stale-While-Revalidate, cache seeding, and cursor-based pagination, eliminating UI blocking and reducing core screen load times from 3s to 10ms.',
+              'Built a real-time group chat feature supporting text and voice notes with dynamic audio waveform rendering, powered by WebSockets.',
+              'Implemented offline-first local storage for learning materials and previous sessions, and used secure storage for sensitive user data.'
             ],
-            tags: ['Clean Architecture', 'Cubit', 'BLoC', 'REST APIs', 'FCM', 'Video Player', 'Chewie', 'Dio', 'Downloads', 'WebSockets'],
+            tags: ['Clean Architecture', 'BLoC/Cubit', 'Cache Validation Pipeline', 'Stale-While-Revalidate', 'Cursor Pagination', 'WebSockets', 'Audio Waveforms', 'Offline-First', 'Secure Storage'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.monglish.app' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/monglish-academy/id6743313312' },
@@ -1653,17 +1631,33 @@
             ]
           },
           {
+            kicker: 'Sports Booking App',
+            title: 'SPOR Qatar',
+            badge: '5K+ downloads | 800+ DAU',
+            desc: 'Qatar-based sports facility booking app supporting 800+ daily active users managing schedules, facility reservations, and payments.',
+            highlights: [
+              'Improved app smoothness and responsiveness for 800+ daily active users using Dart Isolates and Flutter DevTools performance profiling.',
+              'Built and maintained booking flows for football fields and club sports activities, including calendar-based availability, reservation history, and payment WebView checkout.',
+              'Supported CI/CD and automated release workflows for App Store and Google Play.'
+            ],
+            tags: ['Flutter', 'GetX', 'Dart Isolates', 'Performance Profiling', 'CI/CD', 'Sports Booking', 'Payments'],
+            links: [
+              { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en_US' },
+              { label: 'Apple Store', href: 'https://apps.apple.com/us/app/spor-qatar/id1637054336' }
+            ]
+          },
+          {
             kicker: 'E-commerce',
             title: 'MHG',
             badge: '1,000+ downloads',
-            desc: 'Production e-commerce application improved for shopping flows, maintainable architecture, engagement tooling, and secure payment experiences.',
+            desc: 'Production e-commerce application engineered for streamlined shopping flows, maintainable state management, and multi-channel payment experiences.',
             highlights: [
               'Enhanced and maintained a production e-commerce app with 1,000+ downloads, improving categories, product browsing, cart, and checkout flows.',
               'Used build_runner, freezed, and json_serializable to generate immutable models, sealed states, and reliable JSON parsing code.',
               'Architected app-wide state flows using GetX for state management, dependency injection, and routing.',
               'Integrated social login, analytics tracking, push notifications, and secure payment flows including Apple Pay, Visa, and BNPL.'
             ],
-            tags: ['GetX', 'MVVM', 'REST APIs', 'FCM', 'Firebase Authentication', 'Analytics', 'Social Login', 'Payments'],
+            tags: ['GetX', 'MVVM', 'Freezed', 'REST APIs', 'FCM', 'Analytics', 'Apple Pay & BNPL'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.starttech.mhgboutique&hl=en' },
               { label: 'Apple Store', href: 'https://apps.apple.com/eg/app/mhgboutique/id6463312590' },
@@ -1674,13 +1668,13 @@
             kicker: 'Automotive Marketplace',
             title: 'SpareGO',
             badge: '10,000+ downloads',
-            desc: 'Production spare parts app stabilized and maintained for real-world reliability, secure mobile sessions, and stronger monitoring.',
+            desc: 'Production spare parts marketplace stabilized through architectural refactoring, secure session handling, and proactive crash monitoring.',
             highlights: [
-              'Maintained and stabilized a production app with 10,000+ downloads, improving reliability and usability across core user flows.',
+              'Stabilized a production app with 10,000+ downloads by refactoring core user flows, integrating robust REST APIs, and enforcing engineering standards.',
               'Used flutter_secure_storage to protect sensitive mobile data such as tokens and session-related credentials.',
-              'Integrated Firebase Cloud Messaging, Crashlytics, and Analytics to improve monitoring, issue visibility, and app stability.'
+              'Integrated Firebase Cloud Messaging, Crashlytics, and Analytics to improve monitoring, issue visibility, and release stability.'
             ],
-            tags: ['Cubit', 'REST APIs', 'FCM', 'Performance Optimization', 'Crashlytics', 'MVVM', 'SharedPreferences'],
+            tags: ['Cubit', 'MVVM', 'REST APIs', 'Refactoring', 'Secure Storage', 'Crashlytics', 'FCM'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.nilogy.sparego' },
               { label: 'View Demo', href: 'https://drive.google.com/file/d/16FXOCsZ5pp4H21neN_2rQpNwiQzXt-oA/view' }
@@ -1688,10 +1682,10 @@
           }
         ],
         contactTitle: "Let's build something solid",
-        contactIntro: 'Open to opportunities where product quality, performance, and maintainability matter.',
+        contactIntro: 'Open to Senior Flutter, Product Engineer, and Tech Lead opportunities where architecture, performance, and business impact matter.',
         contactCardTitle: "What you'll get",
-        contactBadges: ['Clean architecture mindset', 'Strong delivery ownership', 'Cross-team collaboration', 'Production release experience', 'Scalable Flutter codebase'],
-        footerRole: 'Flutter Developer — Android & iOS',
+        contactBadges: ['Full-lifecycle ownership (PRD to Release)', 'High-performance & 60 FPS rendering', 'OWASP MASVS-L2 & mTLS security', 'Team mentorship & business PR reviews', 'Scalable Clean & Offline-First architecture'],
+        footerRole: 'Senior Flutter Engineer | Product Engineer',
         backTop: 'Back to top'
       },
       ar: {
@@ -1702,133 +1696,115 @@
         statusPill: 'متاح لفرص جديدة',
         locationPill: 'ريموت • هجين • أون سايت',
         heroLine1: 'أهلاً، أنا',
-        heroRole: 'Senior Flutter Engineer | System Design | Product Ownership',
-        heroSummary: 'مهندس برمجيات Flutter بخبرة +4 سنوات في بناء وتوسيع تطبيقات B2B و B2C. أمتلك تدريب Product Owner يتيح لي سد الفجوة بين متطلبات البزنس والتنفيذ التقني. أتحمل مسؤولية دورة حياة المنتج بالكامل من تصميم النظام (ERD) وحتى نشر تطبيقات آمنة تتجاوز 180,000 تحميل.',
+        heroRole: 'Senior Flutter Engineer | Product Engineer',
+        heroSummary: 'مهندس برمجيات Flutter أول (Senior) بخبرة +4 سنوات في بناء وتوسيع منتجات B2B و B2C للموبايل والويب والديسكتوب (+180 ألف تحميل) في قطاعات النقل، التعليم، التجارة الإلكترونية، وإدارة فرق العمل. أسد الفجوة بين تخطيط المنتج والتنفيذ التقني؛ من تحليل الـ PRDs لسد الفجوات التقنية، وتوثيق الـ ADRs والـ TDD، وصولاً لنمذجة التهديدات عبر STRIDE وتطبيق معايير OWASP MASVS-L2 (مثل mTLS Pinning).',
         primaryCta: 'استعرض المشاريع',
         secondaryCta: 'تواصل معي',
         linkedinCta: 'LinkedIn',
         stat1Value: '+4', stat1Label: 'سنوات خبرة',
         stat3Value: '+180K', stat3Label: 'إجمالي التحميلات',
-        stat3Meta: 'النقل · التكنولوجيا المالية · أنظمة الفنادق · التجارة الإلكترونية · التعليم',
+        stat3Meta: 'النقل · التعليم · التجارة الإلكترونية · إدارة فرق العمل · أنظمة الفنادق B2B',
         aboutTitle: 'نبذة',
         aboutIntro: '',
-        aboutBody: `<p class="about-lead">مطور Flutter أول (Senior) بخبرة تتجاوز 4 سنوات في تسليم تطبيقات Android و iOS حقيقية تتجاوز إجمالي تحميلاتها 180,000+.</p><p class="about-hook">أتحمل مسؤولية دورة حياة البرمجيات بالكامل — بدءاً من تصميم قواعد البيانات (ERDs) ومعمارية الأنظمة، وصولاً لكتابة كود قابل للاختبار، وتطبيق مراجعات أمان مبنية على STRIDE، وإدارة خطوط الـ CI/CD.</p><strong class="about-subtitle">التركيز التقني الأساسي</strong><div class="about-stack"><div class="about-item"><strong>الأمان والدمج (Security & Integrations)</strong><span>تطبيق ممارسات أمان قوية تشمل mTLS Pinning، وSTRIDE Threat Modeling، والتعامل الآمن مع الـ JWT Refresh-Tokens، وفحوصات Play Integrity و App Attest.</span></div><div class="about-item"><strong>تحسين الأداء (Performance Optimization)</strong><span>تحسين الأداء بنسبة 90% في المسارات الأساسية عبر تحليل الـ bottlenecks باستخدام Flutter DevTools، وإدارة الـ Memory Caching، واستخدام Dart Isolates.</span></div><div class="about-item"><strong>المعمارية والتحديث اللحظي (Real-Time & Architecture)</strong><span>بناء ميزات لحظية باستخدام WebSockets، و Push-to-Talk. وهيكلة التطبيقات بصورة قابلة للتطوير باستخدام Clean Architecture و BLoC/Cubit مع الالتزام ببيئة عمل GitFlow.</span></div><div class="about-item"><strong>الجودة وإدارة الإطلاق (Quality & Release)</strong><span>بناء خطوط اختبار أوتوماتيكية (Integration Testing) باستخدام Patrol و Firebase Test Lab. تقليل حجم التطبيقات من 300MB إلى 30MB، وإدارة الإطلاق بالكامل على منصات App Store و Google Play.</span></div></div>`,
+        aboutBody: `<p class="about-lead">مهندس برمجيات Flutter أول (Senior) بخبرة تتجاوز 4 سنوات في بناء وتسليم تطبيقات موبايل وويب وديسكتوب في بيئة الإنتاج بتحميلات تتخطى 180,000+ مستخدم.</p><p class="about-hook">أتحمل مسؤولية دورة حياة المنتج بالكامل — بدءاً من تحليل الـ PRDs، والمشاركة في تصميم قواعد البيانات (ERDs) والـ UMLs، وتوثيق القرارات المعمارية (ADRs & TDDs)، وصولاً لتطبيق معايير أمان OWASP MASVS-L2 وتوجيه فرق العمل.</p><strong class="about-subtitle">التركيز الهندسي الأساسي</strong><div class="about-stack"><div class="about-item"><strong>ملكية المنتج والمعمارية (Product & Architecture Ownership)</strong><span>الربط بين تخطيط البيزنس والتنفيذ التقني عبر تحليل الـ PRDs لإلغاء الافتراضات، وتوثيق الـ ADRs والـ TDDs، والتعاون مع فرق الباك إند في بناء الـ ERDs والـ UMLs، وتصميم معماريات Offline-First باستخدام Workmanager و Sync Engines و BLoC/Cubit و Riverpod و GetX.</span></div><div class="about-item"><strong>الأداء العالي والريندر (High-Performance & Rendering)</strong><span>بناء Cache Validation Pipeline (باستخدام Stale-While-Revalidate و Cache Seeding و Cursor-based Pagination) لتقليل وقت تحميل الشاشات من 3 ثوانٍ إلى 10 ملي ثانية. تحسين أداء Mapbox عبر Marker Clustering و GeoJSON و Partial Rendering (Batching & Frame Throttling)، وتحقيق 60 FPS على الديسكتوب والويب والموبايل عبر تحليل الـ UI/Raster Threads.</span></div><div class="about-item"><strong>الأمان ومعايير OWASP MASVS-L2</strong><span>تطبيق معايير أمان صارمة تشمل mTLS Pinning، ونمذجة التهديدات عبر STRIDE، وإدارة JWT Refresh-Tokens، وفحوصات Play Integrity و App Attest، والمصادقة البيومترية والتخزين المشفر.</span></div><div class="about-item"><strong>توجيه الفريق وإدارة الإطلاق (Mentorship & Release Pipelines)</strong><span>توجيه المطورين عبر اجتماعات 1-on-1، وتسهيل الـ On-boarding عبر أدلة تسطيب بيئة العمل والـ FAQs، ومراجعة الـ PRs بناءً على سياق وقيمة البيزنس. بناء خطوط اختبار أوتوماتيكية بـ Patrol و Firebase Test Lab، وتقليل حجم نسخ الأندرويد من 300MB إلى 30MB بـ R8، وإدارة الإطلاق على App Store و Google Play و Huawei AppGallery.</span></div></div>`,
         highlights: [],
         skillsTitle: 'المهارات',
         skillsIntro: '',
         skills: [
-          { title: 'Architecture & Design', rows: ['Clean Architecture', 'System Design & ERD', 'MVVM', 'SOLID Principles', 'Product Ownership'] },
-          { title: 'State Management', rows: ['BLoC/Cubit', 'GetX', 'Provider', 'Riverpod'] },
-          { title: 'API & Real-Time', rows: ['REST APIs', 'WebSockets', 'Mapbox SDK (Live Tracking)', 'Agora', 'GraphQL'] },
-          { title: 'Security & Auth', rows: ['mTLS Pinning', 'STRIDE Threat Modeling', 'JWT (Refresh Tokens)', 'Play Integrity & App Attest', 'Secure Storage', 'Biometric'] },
-          { title: 'Performance & Local Data', rows: ['Flutter DevTools', 'Memory Optimization', 'Dart Isolates', 'Hive', 'SQLite'] },
-          { title: 'Testing & QA', rows: ['Patrol (Integration)', 'Mocktail', 'FakeAsync', 'Unit & Widget Testing'] },
-          { title: 'CI/CD & Release', rows: ['Fastlane', 'Codemagic', 'App Store Connect', 'Google Play Console', 'Huawei AppGallery'] },
-          { title: 'Tools & Workflow', rows: ['Git (GitHub/GitLab)', 'Agile/Scrum', 'Code Reviews', 'Firebase (Crashlytics, FCM)'] }
+          { title: 'Languages & Core', rows: ['Dart', 'C#', 'Object-Oriented Programming (OOP)', 'Flutter SDK (Mobile, Web, Desktop)'] },
+          { title: 'System Design & Product', rows: ['System Architecture & UML', 'Database ERDs', 'Product Ownership (PRD Analysis)', 'ADRs & TDD Documentation', 'Agile/Scrum & Business PR Reviews'] },
+          { title: 'Architecture & State Management', rows: ['Clean Architecture & MVVM', 'Offline-First & Workmanager', 'Sync Engines & Conflict Resolution', 'BLoC / Cubit', 'Riverpod, GetX & Provider'] },
+          { title: 'Performance & Caching', rows: ['Cache Validation Pipeline (SWR)', 'Cache Seeding & Cursor Pagination', 'UI/Raster Thread Profiling (60 FPS)', 'Dart Isolates & Memory Caching', 'Hive & SQLite Local Storage'] },
+          { title: 'API, Maps & Real-Time', rows: ['Mapbox SDK (Clustering, GeoJSON)', 'Partial Rendering (Batching/Throttling)', 'REST APIs & GraphQL', 'WebSockets, Agora & Pusher', 'Firebase & OneSignal'] },
+          { title: 'Security & Authentication', rows: ['OWASP MASVS-L2 Standards', 'mTLS Pinning', 'STRIDE Threat Modeling', 'JWT (Refresh-Token Handling)', 'Play Integrity, App Attest & Biometric'] },
+          { title: 'Testing & Quality Assurance', rows: ['Patrol (Integration Testing)', 'Firebase Test Lab', 'Unit & Widget Testing', 'Mocktail & FakeAsync'] },
+          { title: 'CI/CD & Release', rows: ['Fastlane & Codemagic', 'Git (GitHub/GitLab) & Flavors', 'App Store Connect', 'Google Play Console', 'Huawei AppGallery'] }
         ],
         experienceTitle: 'الخبرات',
-        experienceIntro: 'سجل حافل في تقديم معماريات قابلة للتوسع، وتوجيه فرق العمل، والحفاظ على استقرار التطبيقات في بيئة الإنتاج.',
+        experienceIntro: 'سجل عملي في بناء معماريات قابلة للتوسع، وتوجيه الفرق الهندسية، وتحقيق أعلى أداء واستقرار في بيئة الإنتاج.',
         experience: [
           {
-            role: 'مطور Flutter',
-            company: 'iNote Technology',
-            meta: 'هجين • دوام كامل',
+            role: 'Senior Flutter Engineer',
+            company: 'iNote',
+            meta: 'المعادي، مصر • هجين • دوام كامل',
             period: 'أغسطس 2025 – حتى الآن',
             points: [
-              'صيانة وتوسيع تطبيقات Flutter في بيئة الإنتاج بتحميلات تتجاوز 100K+.',
-              'توجيه المطورين (Juniors) من خلال مراجعة الأكواد (PRs)، وتقسيم المهام، وتقديم الملاحظات التقنية.',
-              'تحسين أداء التطبيق بأكثر من 90% في المسارات المقاسة عبر تحليل الـ bottlenecks وتقليل إعادة البناء (rebuilds).',
-              'إعادة هيكلة (Refactoring) مشاريع Flutter القديمة لتحسين جودة الكود وسهولة الصيانة.',
-              'إدارة الإطلاقات على Android و iOS و Huawei AppGallery بما يشمل تجهيز النسخ والرفع للمتاجر.',
-              'الحصول على جائزة (Top Achiever) لتحمل مسؤولية تسليم التطبيقات المعقدة، وإعادة الهيكلة، وحل مشاكل الإنتاج.'
+              'صيانة وتوسيع تطبيقات موبايل في بيئة الإنتاج بتحميلات تتجاوز 180K+ تحميل.',
+              'التعاون مع فرق الـ Backend في تصميم الـ Database ERDs والـ System UMLs لتأسيس نظام مرن وقابل للتوسع.',
+              'إجراء مراجعات الكود (PR Reviews) بناءً على سياق وقيمة البيزنس، لضمان توافق التنفيذ التقني مع مسار البيزنس الأساسي.',
+              'توجيه أعضاء الفريق من خلال اجتماعات 1-on-1 وتسريع عملية الـ On-boarding عبر إعداد أدلة تسطيب بيئة العمل (Environment Setup) وقسم FAQs للمشاكل المتكررة.',
+              'بناء Master Tracker مركزي لإدارة حالات الـ Foreground/Background وتطبيق الـ Event Throttling لتقليل استهلاك البطارية مع الحفاظ على دقة التتبع اللحظي.',
+              'تحسين أداء Mapbox من خلال الـ Marker Clustering والـ GeoJSON والـ Partial Rendering (Batching & Frame Throttling) والـ Data Buffering، مما قضى على تقطيع الـ UI مع الأحمال الكبيرة.',
+              'تحسين أداء التطبيق بأكثر من 90% في المسارات المقاسة عبر تحليل الـ Bottlenecks، وتقليل الـ Rebuilds غير الضرورية، وبناء Reusable Components، وتطبيق الـ Memory Caching وتحجيم الصور بناءً على الـ DPR.',
+              'إدارة عمليات الإطلاق بالكامل على Android و iOS و Huawei AppGallery، شاملة تجهيز النسخ، والرفع للمتاجر، وإصلاحات ما بعد الإطلاق والدعم الفني.'
             ]
           },
           {
-            role: 'مطور Flutter',
+            role: 'Flutter Developer',
             company: 'Softlock',
-            meta: 'ريموت • عقد (Contract)',
+            meta: 'مصر • ريموت • دوام كامل (عقد)',
             period: 'يناير 2025 – أغسطس 2025',
             points: [
-              'بناء وإطلاق تطبيق Monglish التعليمي من الصفر، والوصول به إلى أكثر من 1,000 تحميل للطلاب.',
-              'تطوير مسارات الطلاب الأساسية وتطبيق نمط (Cache-first) للتخزين المحلي للوصول للمواد التعليمية بدون إنترنت.',
-              'بناء شات داخلي لحظي للفصول يدعم النصوص والملاحظات الصوتية مع رسم الموجات الصوتية باستخدام WebSockets.',
-              'العمل بنظام Agile/Scrum بالتعاون مع فرق الباك إند والـ QA لإطلاق الميزات وتحسين الأداء.'
+              'بناء وإطلاق تطبيق Monglish التعليمي من الصفر، والوصول به إلى أكثر من 3,000+ تحميل.',
+              'تصميم وبناء Cache Validation Pipeline باستخدام Stale-While-Revalidate و Cache Seeding و Cursor-based Pagination، مما قضى على توقف الـ UI وخفض وقت تحميل الشاشات الأساسية من 3 ثوانٍ إلى 10 ملي ثانية.',
+              'التعاون مع فرق الـ Backend والـ QA والـ UI/UX في سبرنتات Agile/Scrum، والمشاركة في اجتماعات التخطيط والـ Standups والـ Retros للتحقق من الـ Acceptance Criteria وحل مشاكل الإنتاج.'
             ]
           },
           {
-            role: 'مطور Flutter',
+            role: 'Flutter Developer',
             company: 'StartTech',
-            meta: 'ريموت • دوام كامل',
+            meta: 'الإمارات • ريموت • دوام كامل',
             period: 'ديسمبر 2023 – يناير 2025',
             points: [
-              'بناء وصيانة تطبيقات Flutter في بيئة الإنتاج عبر مجالات حجز الملاعب، التجارة الإلكترونية، وأنظمة الفنادق B2B.',
-              'تقليل مشاكل الإنتاج المتكررة بنسبة 40% عبر تتبع الانهيارات (Crashes) باستخدام Crashlytics وتحليل الأداء باستخدام Flutter DevTools.',
-              'تقليل حجم تطبيق Android من 300 ميجابايت إلى 30 ميجابايت باستخدام تحسينات R8 وإزالة الـ debug symbols.',
-              'هندسة ميزات لحظية باستخدام WebSockets، وتطبيق mTLS Pinning مع إدارة JWT لتأمين جلسات الاستخدام في تطبيقات الـ B2B.',
-              'بناء خطوط Integration Testing أوتوماتيكية باستخدام Patrol و Firebase Test Lab لاختبار المسارات الأساسية على أجهزة افتراضية.',
-              'إعادة هيكلة أكثر من 4 Modules الأساسية وتطبيق أنماط Cache Validation Pattern لتحسين الصيانة.'
+              'بناء وصيانة مسارات حجز الملاعب وأنظمة الفنادق B2B والتجارة الإلكترونية في تطبيقات Flutter بتحميلات تتجاوز 5K+ تحميل.',
+              'تقليل مشاكل الإنتاج المتكررة بنسبة 40% عبر تتبع الـ Crashes في Crashlytics، وتحليل المسارات البطيئة باستخدام Flutter DevTools، والتحقق من الإصلاحات مع تقارير الـ QA.',
+              'تقليل حجم نسخة الـ Release للأندرويد من 300 ميجابايت إلى 30 ميجابايت باستخدام R8، وإزالة الـ Debug Symbols، وتطبيق الـ Tree-shaken Icons وتنظيف المكتبات.',
+              'حل المشاكل الحرجة التي تعطل الإطلاق (Release-blocking issues) وتحسين سرعة استجابة التطبيق باستخدام Flutter DevTools.'
             ]
           },
           {
-            role: 'مطور Flutter',
+            role: 'Flutter Developer',
             company: 'Trinavo',
-            meta: 'ريموت • دوام كامل إلى جزئي',
+            meta: 'الإمارات • ريموت • دوام كامل',
             period: 'فبراير 2023 – مارس 2024',
             points: [
-              'هندسة وتسليم تطبيقات متنوعة للعملاء في بيئة Software House سريعة التطور.',
-              'تثبيت استقرار تطبيق "SpareGO" (أكثر من 10K تحميل) عبر إعادة هيكلة المسارات الأساسية وتطبيق معايير هندسية صارمة.',
-              'دمج REST APIs بشكل آمن مع التعامل القوي مع الأخطاء (Error handling) ونظام الصفحات (Pagination).',
-              'تسهيل عملية التسليم التقني (Technical handover) بسلاسة خلال المرحلة الانتقالية الأخيرة لضمان استقرار المشروع بالكامل.'
+              'هندسة وتطوير عدة تطبيقات للعملاء في بيئة Software House، أبرزها تثبيت استقرار تطبيق "SpareGO" (+10K تحميل) عبر إعادة هيكلة المسارات الأساسية، ودمج REST APIs قوية،وفرض معايير هندسية موحدة.',
+              'بناء نظام كاشير (Windows POS) ولوحة تحكم Web Dashboard بمعمارية Offline-First، باستخدام Workmanager للمزامنة في الخلفية لمنع فشل عمليات الدفع.',
+              'تحقيق سرعة ريندر 60 FPS عبر تطبيقات الديسكتوب والويب والموبايل من خلال تحليل الـ UI/Raster Threads وإلغاء الـ Widget Rebuilds المكررة.'
             ]
           }
         ],
         projectsTitle: 'مشاريع مختارة',
-        projectsIntro: 'منتجات production حقيقية عبر التوظيف والفنادق والتجارة الإلكترونية وقطع الغيار والتعليم.',
+        projectsIntro: 'أنظمة Production حقيقية في قطاعات النقل، إدارة فرق العمل، الفنادق B2B، التعليم، والتجارة الإلكترونية.',
         projects: [
           {
             kicker: 'نقل الركاب',
             title: 'Super Jet',
-            badge: '+100K تحميل',
-            desc: 'تطبيق لحجز تذاكر حافلات النقل بين المدن، وإدارة الرحلات والمدفوعات.',
+            badge: '+180K تحميل',
+            desc: 'تطبيق لحجز تذاكر حافلات النقل بين المدن، واختيار المقاعد، وإدارة الرحلات والمدفوعات والإلغاء عبر Android و iOS.',
             highlights: [
-              'صيانة وتحسين مسارات الحجز الأساسية لأكثر من 100 ألف مستخدم، وتشمل البحث عن الرحلات، اختيار المقاعد، والدفع.',
-              'تطبيق استراتيجية Exponential Backoff لآليات إعادة محاولة الـ API، لضمان تجربة مستخدم سلسة أثناء عدم استقرار الشبكة.',
-              'إدارة رفع التطبيق على متاجر Android و iOS، وتصحيح الأخطاء بعد الإطلاق باستخدام Firebase Crashlytics.'
+              'صيانة وتحسين مسارات الحجز الأساسية لأكثر من 180 ألف مستخدم، شاملة البحث عن الرحلات، اختيار المقاعد، المدفوعات (بما فيها فودافون كاش)، والإلغاء.',
+              'تطبيق استراتيجية Exponential Backoff لآليات إعادة محاولة الـ API، لضمان تجربة مستخدم سلسة أثناء عدم استقرار الشبكة ومنع الضغط الزائد على السيرفرات.',
+              'إدارة رفع التطبيق على متاجر Android و iOS، ومتابعة واستكشاف أخطاء ما بعد الإطلاق باستخدام Firebase Crashlytics.'
             ],
-            tags: ['Flutter', 'REST APIs', 'Exponential Backoff', 'Crashlytics', 'Releases'],
+            tags: ['Flutter', 'REST APIs', 'Exponential Backoff', 'Payments', 'Crashlytics', 'Android & iOS Releases'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.superjet.app&hl=en_US' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/superjet-%D8%B3%D9%88%D8%A8%D8%B1%D8%AC%D9%8A%D8%AA/id6751532907' }
             ]
           },
           {
-            kicker: 'حجز الملاعب الرياضية',
-            title: 'SPOR Qatar',
-            badge: '+5K تحميل',
-            desc: 'تطبيق قطري لحجز الملاعب الرياضية، يدعم أكثر من 800 مستخدم نشط يومياً.',
-            highlights: [
-              'تطبيق نمط Cache Validation لتحميل البيانات المخبأة أولاً، وتحديث المحتوى القديم، وتقليل نداءات الـ API غير الضرورية.',
-              'تحسين سلاسة التطبيق واستجابته باستخدام Dart Isolates وتحليل الأداء (Profiling).',
-              'دعم خطوط الـ CI/CD والإطلاق الأوتوماتيكي على متاجر App Store و Google Play.'
-            ],
-            tags: ['GetX', 'Cache Validation', 'Dart Isolates', 'CI/CD', 'Performance'],
-            links: [
-              { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en_US' },
-              { label: 'Apple Store', href: 'https://apps.apple.com/us/app/spor-qatar/id1637054336' }
-            ]
-          },
-          {
-            kicker: 'منصة توظيف',
+            kicker: 'منصة توظيف وإدارة فرق العمل',
             title: 'R7',
             badge: 'السعودية',
-            desc: 'منصة توظيف production مبنية للتواصل اللحظي والدمج الآمن وتدفقات الحضور المعتمدة على الموقع.',
+            desc: 'منصة توظيف وإدارة حضور في بيئة الإنتاج مبنية للتتبع اللحظي عالي الكثافة، والتواصل الفوري، وتأمين الجلسات.',
             highlights: [
-              'دمج REST APIs آمنة مع retries وGraphQL queries وmutations وerror handling قوي وJWT authentication مع refresh tokens.',
-              'تنفيذ SSL/TLS pinning لتأمين حركة الـ API الحساسة ودعم مستوى أمان أقوى داخل التطبيق.',
-              'تسليم مزايا لحظية مثل push-to-talk voice وlive location streaming وgeofencing-based attendance مع background location tracking.',
-              'أضفت فحوصات App Attest وPlay Integrity لاكتشاف البيئات المعدّلة أو غير الموثوقة وتعزيز أمان تدفقات المصادقة.'
+              'بناء Master Tracker مركزي يدير حالات الـ Foreground/Background ويطبق الـ Event Throttling للحفاظ على البطارية ودقة التتبع اللحظي.',
+              'تحسين أداء Mapbox عبر Marker Clustering و GeoJSON و Partial Rendering (Batching & Frame Throttling) و Data Buffering للقضاء على تقطيع الـ UI.',
+              'تسليم مزايا لحظية تشمل Push-to-Talk الصوتي، وبث الموقع المباشر، وتسجيل الحضور بالـ Geofencing.',
+              'تطبيق SSL/TLS Pinning وفحوصات App Attest و Play Integrity مع إدارة JWT Refresh-Tokens لتأمين حركة البيانات والمصادقة.'
             ],
-            tags: ['Clean Architecture', 'Cubit', 'REST APIs', 'graphql_flutter', 'FCM', 'go_router', 'Google Maps', 'Geofencing', 'WebSockets', 'Agora', 'Background Location', 'Fastlane', 'Codemagic'],
+            tags: ['Clean Architecture', 'Cubit', 'Mapbox SDK', 'GeoJSON & Clustering', 'Master Tracker', 'WebSockets', 'Agora', 'Geofencing', 'Play Integrity & App Attest', 'Fastlane & Codemagic'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.recruitment.r7' },
               { label: 'Apple Store', href: 'https://apps.apple.com/eg/app/recuirementseven/id1672943116' },
@@ -1837,15 +1813,16 @@
           },
           {
             kicker: 'نظام إدارة فنادق B2B',
-            title: 'TDH (The Digital Hotilier)',
+            title: 'TDH',
             badge: '+2K تحميل',
-            desc: 'نظام داخلي آمن لإدارة الفنادق (B2B) يركز على الاعتمادية التشغيلية والتواصل اللحظي.',
+            desc: 'نظام داخلي لإدارة الفنادق (B2B) يركز على التواصل اللحظي، وتتبع الموقع، ومعايير أمان OWASP MASVS-L2، والاختبار الأوتوماتيكي.',
             highlights: [
               'بناء ميزات التواصل اللحظي وتتبع الموقع باستخدام WebSockets، و Push-to-Talk، والـ Geofencing.',
-              'تطبيق mTLS Pinning وإدارة JWT Refresh-Token لتأمين عمليات تسجيل الدخول والجلسات.',
-              'بناء خطوط اختبار أوتوماتيكية (Integration Testing) باستخدام Patrol و Firebase Test Lab.'
+              'تطبيق mTLS Pinning والمصادقة البيومترية وإدارة JWT Refresh-Token لتأمين عمليات تسجيل الدخول والجلسات.',
+              'بناء خط Integration Testing أوتوماتيكي باستخدام Patrol و Firebase Test Lab لاختبار المسارات الأساسية على أجهزة افتراضية قبل الإطلاق.',
+              'استخدام Dart Isolates و SQLite و Hive لمنع توقف الـ UI Thread ودعم العمل المحلي بكفاءة.'
             ],
-            tags: ['Clean Architecture', 'WebSockets', 'mTLS Pinning', 'Patrol', 'Geofencing'],
+            tags: ['Clean Architecture', 'Cubit', 'WebSockets', 'Push-to-Talk', 'Geofencing', 'mTLS Pinning', 'Patrol', 'Firebase Test Lab', 'Dart Isolates'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.starttech.tdh' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/teamstream/id6748911105' },
@@ -1853,16 +1830,17 @@
             ]
           },
           {
-            kicker: 'منصة تعليمية',
+            kicker: 'منصة تعليمية وتعلم طلاب',
             title: 'Monglish',
-            badge: '+1,000 تحميل',
-            desc: 'منصة تعليمية للطلاب المسجلين تدعم التواصل اللحظي والتخزين المحلي للعمل بدون إنترنت.',
+            badge: '+3K تحميل',
+            desc: 'تطبيق تعليمي متكامل مبني من الصفر مع Cache Validation Pipeline فائق السرعة، وشات جماعي لحظي، ومعمارية Offline-First.',
             highlights: [
-              'بناء شات جماعي لحظي يدعم النصوص والصوت مع رسم حي للموجات الصوتية باستخدام WebSockets.',
-              'تطبيق نمط (Cache-first) للتخزين المحلي للمواد التعليمية وجلسات الشرح السابقة.',
-              'استخدام التخزين المشفر (Secure storage) للتعامل مع بيانات المستخدم الحساسة.'
+              'بناء وإطلاق تطبيق Monglish التعليمي من الصفر والوصول به إلى أكثر من 3,000+ تحميل.',
+              'تصميم Cache Validation Pipeline باستخدام Stale-While-Revalidate و Cache Seeding و Cursor-based Pagination لتقليل وقت تحميل الشاشات من 3 ثوانٍ إلى 10 ملي ثانية.',
+              'بناء شات جماعي لحظي يدعم الرسائل النصية والملاحظات الصوتية مع رسم ديناميكي للموجات الصوتية (Audio Waveforms) عبر WebSockets.',
+              'تطبيق تخزين محلي Offline-First للمواد التعليمية والحصص السابقة، مع استخدام Secure Storage لحماية بيانات المستخدم الحساسة.'
             ],
-            tags: ['WebSockets', 'BLoC/Cubit', 'Cache-first', 'Secure Storage', 'Audio Processing'],
+            tags: ['Clean Architecture', 'BLoC/Cubit', 'Cache Validation Pipeline', 'Stale-While-Revalidate', 'Cursor Pagination', 'WebSockets', 'Audio Waveforms', 'Offline-First', 'Secure Storage'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.monglish.app' },
               { label: 'Apple Store', href: 'https://apps.apple.com/us/app/monglish-academy/id6743313312' },
@@ -1870,17 +1848,33 @@
             ]
           },
           {
+            kicker: 'تطبيق حجز ملاعب رياضية',
+            title: 'SPOR Qatar',
+            badge: '+5K تحميل | +800 مستخدم يومياً',
+            desc: 'تطبيق قطري لحجز الملاعب والأنشطة الرياضية يخدم أكثر من 800 مستخدم نشط يومياً لإدارة الحجوزات والمواعيد والمدفوعات.',
+            highlights: [
+              'تحسين سلاسة واستجابة التطبيق لأكثر من 800 مستخدم نشط يومياً باستخدام Dart Isolates وتحليل الأداء بـ Flutter DevTools.',
+              'بناء وصيانة مسارات حجز الملاعب والأنشطة، شاملة إتاحة المواعيد عبر التقويم، سجل الحجوزات، والدفع الإلكتروني.',
+              'دعم خطوط الـ CI/CD وعمليات الإطلاق الأوتوماتيكية على متاجر App Store و Google Play.'
+            ],
+            tags: ['Flutter', 'GetX', 'Dart Isolates', 'Performance Profiling', 'CI/CD', 'Sports Booking', 'Payments'],
+            links: [
+              { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en_US' },
+              { label: 'Apple Store', href: 'https://apps.apple.com/us/app/spor-qatar/id1637054336' }
+            ]
+          },
+          {
             kicker: 'تجارة إلكترونية',
             title: 'MHG',
             badge: '+1,000 تحميل',
-            desc: 'تطبيق e-commerce production تم تطويره لتحسين مسارات التسوق وهيكلة التطبيق ووسائل التفاعل وتجارب الدفع الآمنة.',
+            desc: 'تطبيق تجارة إلكترونية في بيئة الإنتاج تم تطويره لتحسين مسارات التسوق وإدارة الحالة وتجارب الدفع الآمنة.',
             highlights: [
-              'تحسين وصيانة تطبيق e-commerce احترافي تجاوز +1,000 تنزيل مع تطوير مسارات الأقسام وتصفح المنتجات والسلة وcheckout.',
-              'استخدام build_runner وfreezed وjson_serializable لإنشاء immutable models وsealed states وJSON parsing موثوق.',
-              'بناء app-wide state flows باستخدام GetX لإدارة الحالة وdependency injection وrouting.',
-              'دمج social login وanalytics tracking وpush notifications ووسائل دفع آمنة مثل Apple Pay وVisa وBNPL.'
+              'تحسين وصيانة تطبيق تجارة إلكترونية تجاوز +1,000 تحميل مع تطوير مسارات الأقسام وتصفح المنتجات والسلة والـ Checkout.',
+              'استخدام build_runner و freezed و json_serializable لإنشاء Immutable Models و Sealed States و JSON Parsing موثوق.',
+              'هيكلة مسارات إدارة الحالة والتوجيه وحقن الاعتماديات (DI) على مستوى التطبيق باستخدام GetX.',
+              'دمج تسجيل الدخول الاجتماعي، وتتبع التحليلات، والإشعارات، وبوابات دفع آمنة تشمل Apple Pay و Visa و BNPL.'
             ],
-            tags: ['GetX', 'MVVM', 'REST APIs', 'FCM', 'Firebase Authentication', 'Analytics', 'Social Login', 'Payments'],
+            tags: ['GetX', 'MVVM', 'Freezed', 'REST APIs', 'FCM', 'Analytics', 'Apple Pay & BNPL'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.starttech.mhgboutique&hl=en' },
               { label: 'Apple Store', href: 'https://apps.apple.com/eg/app/mhgboutique/id6463312590' },
@@ -1891,13 +1885,13 @@
             kicker: 'سوق قطع غيار السيارات',
             title: 'SpareGO',
             badge: '+10,000 تحميل',
-            desc: 'تطبيق حقيقي لقطع الغيار تم تحسين استقراره واعتماديته للاستخدام الفعلي.',
+            desc: 'تطبيق لبيع قطع غيار السيارات تم تثبيت استقراره عبر إعادة الهيكلة المعمارية وتأمين الجلسات ومراقبة الأداء.',
             highlights: [
-              'إعادة هيكلة المسارات الأساسية وتطبيق معايير هندسية لتثبيت التطبيق ومنع الانهيارات.',
-              'دمج REST APIs بشكل آمن مع التعامل القوي مع الأخطاء ونظام الصفحات (Pagination).',
-              'تطوير مكونات واجهة (UI) قابلة لإعادة الاستخدام لتسريع التسليم وضمان تناسق التصميم.'
+              'تثبيت استقرار تطبيق يتجاوز 10,000+ تحميل عبر إعادة هيكلة المسارات الأساسية، ودمج REST APIs قوية، وفرض معايير هندسية.',
+              'استخدام flutter_secure_storage لحماية البيانات الحساسة مثل الـ Tokens وبيانات الجلسات.',
+              'دمج Firebase Cloud Messaging و Crashlytics و Analytics لتحسين مراقبة الأخطاء واستقرار النسخ.'
             ],
-            tags: ['REST APIs', 'Refactoring', 'UI Architecture', 'Pagination'],
+            tags: ['Cubit', 'MVVM', 'REST APIs', 'Refactoring', 'Secure Storage', 'Crashlytics', 'FCM'],
             links: [
               { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.nilogy.sparego' },
               { label: 'عرض الديمو', href: 'https://drive.google.com/file/d/16FXOCsZ5pp4H21neN_2rQpNwiQzXt-oA/view' }
@@ -1905,10 +1899,10 @@
           }
         ],
         contactTitle: 'تعالى نبني حاجة قوية',
-        contactIntro: 'متاح لفرص تهمها جودة المنتج، المعمارية النظيفة، وسهولة الصيانة.',
+        contactIntro: 'متاح لفرص Senior Flutter و Product Engineer و Tech Lead التي تهمها قوة المعمارية، الأداء العالي، وتأثير البيزنس.',
         contactCardTitle: 'اللي هتاخده',
-        contactBadges: ['عقلية Clean Architecture', 'امتلاك قوي للتسليم', 'تركيز على الأمان و mTLS', 'خبرة فعلية في الإطلاق', 'Codebase قابل للتوسع'],
-        footerRole: 'Senior Flutter Engineer',
+        contactBadges: ['ملكية كاملة للمنتج (من الـ PRD للإطلاق)', 'أداء فائق وريندر 60 FPS', 'أمان OWASP MASVS-L2 و mTLS', 'توجيه الفرق ومراجعة PRs للبيزنس', 'معمارية Clean و Offline-First قابلة للتوسع'],
+        footerRole: 'Senior Flutter Engineer | Product Engineer',
         backTop: 'الرجوع للأعلى'
       }
     };
@@ -1988,11 +1982,6 @@
       const pauseAuto = () => {
         autoPaused = true;
         clearResumeTimer();
-      };
-
-      const resumeAuto = () => {
-        if (isHovering || isDown) return;
-        autoPaused = false;
       };
 
       const scheduleResume = (delay = 1800) => {
@@ -2192,7 +2181,7 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-          } catch (e) {}
+          } catch (e) { }
           showToast();
         }
       });
