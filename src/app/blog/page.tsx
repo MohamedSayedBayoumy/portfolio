@@ -22,12 +22,9 @@ export const metadata: Metadata = {
 const PAGE_SIZE = 5;
 const BLUR_FADE_DELAY = 0.04;
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
-  const { page: pageParam } = await searchParams;
+export default async function BlogPage() {
+  // Static export: no searchParams; render all posts on a single page.
+  const pageParam = undefined;
 
   const posts = allPosts;
   const sortedPosts = [...posts].sort((a, b) => {
@@ -41,7 +38,7 @@ export default async function BlogPage({
   const currentPage = normalizePage(pageParam, totalPages);
   const { items: paginatedPosts, pagination } = paginate(sortedPosts, {
     page: currentPage,
-    pageSize: PAGE_SIZE,
+    pageSize: Math.max(sortedPosts.length, PAGE_SIZE),
   });
 
   return (

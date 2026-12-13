@@ -2,7 +2,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import { ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -70,7 +70,7 @@ function ProjectMedia({
     >
       {showImage && (
         <img
-          src={image}
+          src={withBasePath(image)}
           alt={title}
           className={cn("absolute inset-0 w-full h-full", fitClass)}
           onError={() => setImageError(true)}
@@ -79,8 +79,8 @@ function ProjectMedia({
       {showVideo && (
         <video
           ref={videoRef}
-          src={video}
-          poster={image || undefined}
+          src={withBasePath(video)}
+          poster={image ? withBasePath(image) : undefined}
           autoPlay
           loop
           muted

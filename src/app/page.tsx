@@ -1,8 +1,9 @@
-﻿/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
+import { withBasePath } from "@/lib/utils";
 import Markdown from "react-markdown";
 import { AmbientBackground } from "@/components/ambient-background";
 import ContactSection from "@/components/section/contact-section";
@@ -35,7 +36,7 @@ export default function Page() {
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage className="object-cover" alt={DATA.name} src={DATA.avatarUrl} />
+                <AvatarImage className="object-cover" alt={DATA.name} src={withBasePath(DATA.avatarUrl)} />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
@@ -120,7 +121,7 @@ export default function Page() {
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
                     {education.logoUrl ? (
                       <img
-                        src={education.logoUrl}
+                        src={withBasePath(education.logoUrl)}
                         alt={education.school}
                         className="size-8 md:size-10 p-0 border rounded-full shadow ring-2 ring-border overflow-hidden flex-none object-cover"
                       />

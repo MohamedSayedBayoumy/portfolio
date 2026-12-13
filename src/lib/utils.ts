@@ -15,3 +15,10 @@ export function formatDate(date: string | Date) {
     timeZone: "UTC",
   });
 }
+
+export function withBasePath(path: string): string {
+  if (!path || !path.startsWith("/") || path.startsWith("//")) return path;
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!base || path === base || path.startsWith(base + "/")) return path;
+  return base + path;
+}

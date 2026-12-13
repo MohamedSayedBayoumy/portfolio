@@ -1,7 +1,7 @@
 "use client";
 
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 type AmbientKey = "about" | "work" | "projects";
@@ -91,7 +91,7 @@ export function AmbientBackground() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={src}
+                    src={withBasePath(src)}
                     alt=""
                     draggable={false}
                     loading="lazy"

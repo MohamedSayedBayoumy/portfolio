@@ -1,6 +1,7 @@
 "use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
+import { withBasePath } from "@/lib/utils";
 
 function getCompanyInitials(company: string): string {
   const words = company.trim().split(/\s+/).filter(Boolean);
@@ -19,7 +20,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
   return (
     <Avatar className="size-8 md:size-10 border rounded-full overflow-hidden shadow ring-2 ring-border bg-background flex-none">
       <AvatarImage
-        src={src || undefined}
+        src={withBasePath(src) || undefined}
         alt={alt}
         className="h-full w-full object-cover"
       />

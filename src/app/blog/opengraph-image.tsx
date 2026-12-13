@@ -1,8 +1,23 @@
  
 import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const runtime = "edge";
+const getAvatarDataUri = async () => {
+  try {
+    const file = path.join(process.cwd(), "public", DATA.avatarUrl);
+    const buf = await readFile(file);
+    const ext = path.extname(file).slice(1).toLowerCase();
+    const mime = ext === "jpg" ? "jpeg" : ext;
+    return `data:image/${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return undefined;
+  }
+};
+
+
+export const dynamic = "force-static";
 
 export const alt = "Blog";
 export const size = {
@@ -110,9 +125,7 @@ export default async function Image() {
         const fontData = await getFontData();
         const title = "Blog";
         const description = "Thoughts on software development, life, and more.";
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const imageUrl = await getAvatarDataUri();
 
         return new ImageResponse(
             (

@@ -1,33 +1,15 @@
 import { withContentCollections } from "@content-collections/next";
 
+const isProd = process.env.NODE_ENV === "production";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "X-Content-Type-Options",
-            value: "nosniff",
-          },
-          {
-            key: "X-Frame-Options",
-            value: "DENY",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-    ];
-  },
+  output: "export",
+  basePath: isProd ? "/portfolio" : "",
+  assetPrefix: isProd ? "/portfolio" : "",
+  images: { unoptimized: true },
+  env: { NEXT_PUBLIC_BASE_PATH: isProd ? "/portfolio" : "" },
 };
 
 // withContentCollections must be the outermost plugin

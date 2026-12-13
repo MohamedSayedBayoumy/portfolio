@@ -3,8 +3,29 @@
 import { ImageResponse } from "next/og";
 import { allPosts } from "content-collections";
 import { DATA } from "@/data/resume";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const runtime = "edge";
+const getAvatarDataUri = async () => {
+  try {
+    const file = path.join(process.cwd(), "public", DATA.avatarUrl);
+    const buf = await readFile(file);
+    const ext = path.extname(file).slice(1).toLowerCase();
+    const mime = ext === "jpg" ? "jpeg" : ext;
+    return `data:image/${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return undefined;
+  }
+};
+
+
+export const dynamic = "force-static";
+
+export async function generateStaticParams() {
+  return allPosts.map((post) => ({
+    slug: post._meta.path.replace(/\.mdx$/, ""),
+  }));
+}
 
 export const alt = "Blog Post";
 export const size = {
@@ -130,9 +151,7 @@ export default async function Image({
         const fontData = await getFontData();
         const { slug } = await params;
         const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const imageUrl = await getAvatarDataUri();
 
         if (!post) {
             return new ImageResponse(
