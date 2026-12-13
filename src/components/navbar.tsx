@@ -8,6 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
+import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 
 export default function Navbar() {
   return (
@@ -78,9 +79,12 @@ export default function Navbar() {
         />
         <Tooltip>
           <TooltipTrigger asChild>
-            <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
-              <ModeToggle className="size-full cursor-pointer" />
-            </DockIcon>
+            <ModeToggle>
+              <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                <SunIcon className="h-full w-full pointer-events-none" />
+                <MoonIcon className="hidden h-full w-full pointer-events-none" />
+              </DockIcon>
+            </ModeToggle>
           </TooltipTrigger>
           <TooltipContent
             side="top"
