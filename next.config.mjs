@@ -10,6 +10,7 @@ const nextConfig = {
   assetPrefix: isProd ? "/portfolio" : "",
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: isProd ? "/portfolio" : "" },
+  devIndicators: false,
 };
 
 // withContentCollections must be the outermost plugin
