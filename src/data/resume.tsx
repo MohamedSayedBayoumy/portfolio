@@ -48,14 +48,14 @@ export const DATA = {
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/mohamed-bayoumi",
+        url: "https://github.com/MohamedSayedBayoumy",
         icon: Icons.github,
         navbar: true,
       },
 
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://linkedin.com/in/mohamed-bayoumi",
+        url: "https://www.linkedin.com/in/mohamed-sayed-bayoumy-036205232/",
         icon: Icons.linkedin,
 
         navbar: true,
@@ -78,7 +78,7 @@ export const DATA = {
         url: "mailto:mohamedsayedbayoumy639@gmail.com",
         icon: Icons.email,
 
-        navbar: false,
+        navbar: true,
       },
     },
   },
