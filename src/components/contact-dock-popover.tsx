@@ -48,7 +48,7 @@ function LinkRow({
   ...body
 }: {
   href: string;
-  download?: boolean;
+  download?: boolean | string;
   tileClass: string;
   icon: ReactNode;
   title: string;
@@ -58,7 +58,9 @@ function LinkRow({
     <a
       href={href}
       className={rowClass}
-      {...(download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+      {...(download
+        ? { download, rel: "noopener noreferrer" }
+        : { target: "_blank", rel: "noopener noreferrer" })}
     >
       <RowBody {...body} action={<ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" />} />
     </a>
@@ -127,7 +129,6 @@ export function ContactDockPopover() {
   }, []);
 
   const { contact } = DATA;
-  const cvLocal = contact.cvUrl.startsWith("/");
 
   return (
     <div
@@ -226,8 +227,8 @@ export function ContactDockPopover() {
               subtitle="See my code"
             />
             <LinkRow
-              href={cvLocal ? withBasePath(contact.cvUrl) : contact.cvUrl}
-              download={cvLocal}
+              href={contact.cvUrl}
+              download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
               tileClass={neutralTile}
               icon={<DownloadIcon className="size-4" />}
               title="Resume"

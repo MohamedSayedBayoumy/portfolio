@@ -54,14 +54,18 @@ function Tile({
   label: string;
   tileClass: string;
   external?: boolean;
-  download?: boolean;
+  download?: boolean | string;
   children: ReactNode;
 }) {
   return (
     <a
       href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      {...(download ? { download: true } : {})}
+      {...(external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : download
+          ? { rel: "noopener noreferrer" }
+          : {})}
+      {...(download ? { download } : {})}
       className="group flex flex-col items-center gap-2 focus-visible:outline-none"
     >
       <span
@@ -99,7 +103,6 @@ export default function ContactSection() {
   }, []);
 
   const { contact } = DATA;
-  const cvLocal = contact.cvUrl.startsWith("/");
   const pill =
     "inline-flex max-w-full min-w-0 items-center gap-3 rounded-full border border-border/60 dark:border-white/10 bg-background/70 dark:bg-white/[0.025] pl-2 pr-3.5 py-2";
   const iconBadge =
@@ -191,11 +194,11 @@ export default function ContactSection() {
             <Icons.github className="size-5" />
           </Tile>
           <Tile
-            href={cvLocal ? withBasePath(contact.cvUrl) : contact.cvUrl}
+            href={contact.cvUrl}
             label="CV"
             tileClass={neutralTile}
-            external={!cvLocal}
-            download={cvLocal}
+            external={false}
+            download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
           >
             <DownloadIcon className="size-5" />
           </Tile>
