@@ -48,6 +48,8 @@ function Tile({
   tileClass,
   external = true,
   download,
+  onClick,
+  busy,
   children,
 }: {
   href: string;
@@ -55,6 +57,8 @@ function Tile({
   tileClass: string;
   external?: boolean;
   download?: boolean | string;
+  onClick?: () => void;
+  busy?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -66,12 +70,29 @@ function Tile({
           ? { rel: "noopener noreferrer" }
           : {})}
       {...(download ? { download } : {})}
+      {...(onClick ? { onClick, "aria-busy": !!busy } : {})}
       className="group flex flex-col items-center gap-2 focus-visible:outline-none"
     >
       <span
-        className={`size-12 rounded-2xl flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tileClass}`}
+        className={`relative overflow-hidden size-12 rounded-2xl flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ring ${tileClass}`}
       >
-        {children}
+        {busy && (
+          <>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-[-100%] animate-[spin_1.2s_linear_infinite] will-change-transform"
+              style={{
+                background:
+                  "conic-gradient(from 0deg, transparent 0deg, transparent 210deg, #2563EB 300deg, #60A5FA 360deg)",
+              }}
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-[1.5px] rounded-[14.5px] bg-neutral-100 dark:bg-[#14161B]"
+            />
+          </>
+        )}
+        <span className="relative z-10 flex items-center justify-center">{children}</span>
       </span>
       <span className="text-xs text-muted-foreground transition-colors group-hover:text-foreground">
         {label}
@@ -90,6 +111,20 @@ export default function ContactSection() {
     },
     [],
   );
+
+  const [isDownloading, setIsDownloading] = useState(false);
+  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (dlTimer.current) clearTimeout(dlTimer.current);
+    },
+    [],
+  );
+  const handleCvClick = useCallback(() => {
+    setIsDownloading(true);
+    if (dlTimer.current) clearTimeout(dlTimer.current);
+    dlTimer.current = setTimeout(() => setIsDownloading(false), 2500);
+  }, []);
 
   const copy = useCallback(async (field: Field, value: string) => {
     try {
@@ -199,6 +234,8 @@ export default function ContactSection() {
             tileClass={neutralTile}
             external={false}
             download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
+            onClick={handleCvClick}
+            busy={isDownloading}
           >
             <DownloadIcon className="size-5" />
           </Tile>

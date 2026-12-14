@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, MailIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, Loader2, MailIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { useDockContext } from "@/components/magicui/dock";
 import { DATA } from "@/data/resume";
@@ -45,9 +45,13 @@ function RowBody({
 function LinkRow({
   href,
   download,
+  onClick,
+  busy,
   ...body
 }: {
   href: string;
+  onClick?: () => void;
+  busy?: boolean;
   download?: boolean | string;
   tileClass: string;
   icon: ReactNode;
@@ -58,11 +62,21 @@ function LinkRow({
     <a
       href={href}
       className={rowClass}
+      {...(onClick ? { onClick, "aria-busy": !!busy } : {})}
       {...(download
         ? { download, rel: "noopener noreferrer" }
         : { target: "_blank", rel: "noopener noreferrer" })}
     >
-      <RowBody {...body} action={<ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" />} />
+      <RowBody
+        {...body}
+        action={
+          busy ? (
+            <Loader2 className="size-4 shrink-0 animate-spin text-blue-500 dark:text-blue-400" />
+          ) : (
+            <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" />
+          )
+        }
+      />
     </a>
   );
 }
@@ -116,6 +130,20 @@ export function ContactDockPopover() {
     },
     [],
   );
+
+  const [isDownloading, setIsDownloading] = useState(false);
+  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (dlTimer.current) clearTimeout(dlTimer.current);
+    },
+    [],
+  );
+  const handleCvClick = useCallback(() => {
+    setIsDownloading(true);
+    if (dlTimer.current) clearTimeout(dlTimer.current);
+    dlTimer.current = setTimeout(() => setIsDownloading(false), 2500);
+  }, []);
 
   const copyEmail = useCallback(async () => {
     try {
@@ -229,6 +257,8 @@ export function ContactDockPopover() {
             <LinkRow
               href={contact.cvUrl}
               download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
+              onClick={handleCvClick}
+              busy={isDownloading}
               tileClass={neutralTile}
               icon={<DownloadIcon className="size-4" />}
               title="Resume"
