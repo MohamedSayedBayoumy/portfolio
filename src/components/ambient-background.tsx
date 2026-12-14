@@ -29,33 +29,100 @@ const SLOTS: readonly Slot[] = [
   { side: "right", offset: 12, top: 56, size: 96, angle: -10, duration: 4.3, anim: "a" },
 ];
 
-const SECTION_IDS = ["hero", "about", "work", "projects"] as const;
+// Every tracked section, mapped to the icon layer it owns (null = no icons).
+const SECTION_OWNERS: ReadonlyArray<readonly [string, AmbientKey | null]> = [
+  ["hero", "about"],
+  ["about", "about"],
+  ["work", "work"],
+  ["projects", "projects"],
+  ["education", null],
+  ["contact", null],
+];
+
+// Active viewport band (fractions of innerHeight), centered around 45%.
+const BAND_TOP = 0.35;
+const BAND_BOTTOM = 0.55;
+
+function computeActiveSection(): AmbientKey | null {
+  const vh = window.innerHeight;
+  if (vh <= 0) return null;
+  const bandTop = vh * BAND_TOP;
+  const bandBottom = vh * BAND_BOTTOM;
+  let best: AmbientKey | null = null;
+  let bestOverlap = 0;
+  for (const [id, owner] of SECTION_OWNERS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    // Must genuinely intersect the viewport.
+    if (!(rect.bottom > 0 && rect.top < vh)) continue;
+    const overlap = Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop);
+    if (overlap > bestOverlap) {
+      bestOverlap = overlap;
+      best = owner;
+    }
+  }
+  return bestOverlap > 0 ? best : null;
+}
 const LAYERS: readonly AmbientKey[] = ["about", "work", "projects"];
 
 const MASK =
   "linear-gradient(to right, black 0%, black 10%, transparent 22%, transparent 78%, black 90%, black 100%)";
 
 export function AmbientBackground() {
-  const [active, setActive] = useState<AmbientKey>("about");
+  const [active, setActive] = useState<AmbientKey | null>(null);
 
   useEffect(() => {
-    const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => !!el
-    );
-    if (els.length === 0) return;
+    let prev: AmbientKey | null = null;
+    const syncActiveSection = () => {
+      const next = computeActiveSection();
+      if (next !== prev) {
+        prev = next;
+        setActive(next);
+      }
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const id = entry.target.id;
-          setActive(id === "work" || id === "projects" ? id : "about");
-        }
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // Immediately on mount.
+    syncActiveSection();
+
+    // Double rAF to catch the first post-layout frame.
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(syncActiveSection);
+    });
+
+    // Post-hydration settle timers for delayed scroll restoration.
+    const t1 = window.setTimeout(syncActiveSection, 50);
+    const t2 = window.setTimeout(syncActiveSection, 200);
+
+    const passive: AddEventListenerOptions = { passive: true };
+    window.addEventListener("load", syncActiveSection);
+    window.addEventListener("pageshow", syncActiveSection);
+    window.addEventListener("scroll", syncActiveSection, passive);
+    window.addEventListener("resize", syncActiveSection, passive);
+
+    // IntersectionObserver as an extra trigger; it always re-derives from the DOM,
+    // so leaving every icon-owning section resolves to null.
+    const observer = new IntersectionObserver(syncActiveSection, {
+      rootMargin: "-35% 0px -45% 0px",
+      threshold: 0,
+    });
+    for (const [id] of SECTION_OWNERS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("load", syncActiveSection);
+      window.removeEventListener("pageshow", syncActiveSection);
+      window.removeEventListener("scroll", syncActiveSection);
+      window.removeEventListener("resize", syncActiveSection);
+      observer.disconnect();
+    };
   }, []);
 
   return (
