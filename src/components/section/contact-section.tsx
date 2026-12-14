@@ -229,7 +229,7 @@ export default function ContactSection() {
             <Icons.github className="size-5" />
           </Tile>
           <Tile
-            href={contact.cvUrl}
+            href={withBasePath(contact.cvUrl)}
             label="CV"
             tileClass={neutralTile}
             external={false}

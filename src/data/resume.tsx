@@ -47,7 +47,7 @@ export const DATA = {
     tel: "+201114205280",
     telDisplay: "+20 111 420 5280",
     whatsapp: "https://wa.me/201114205280",
-    cvUrl: "https://drive.google.com/uc?export=download&id=1K8i69zwu6PUs6w_r2dNVfkMccHIy5KxL",
+    cvUrl: "/Mohamed_Bayoumy_Flutter_Engineer.pdf",
     availability: "Available · Remote · Hybrid · On-site · Relocation",
     social: {
       GitHub: {

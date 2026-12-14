@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'
 
 permissions:
   contents: read
@@ -24,6 +26,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Sync latest CV from Google Drive
+        run: |
+          mkdir -p public
+          if curl -fsSL "https://drive.google.com/uc?export=download&id=1K8i69zwu6PUs6w_r2dNVfkMccHIy5KxL" -o /tmp/cv.pdf \
+            && [ -s /tmp/cv.pdf ] \
+            && head -c 4 /tmp/cv.pdf | grep -q '%PDF'; then
+            mv /tmp/cv.pdf public/Mohamed_Bayoumy_Flutter_Engineer.pdf
+            echo "Synced latest CV from Google Drive successfully."
+          else
+            echo "::warning::Drive CV sync failed or returned non-PDF; keeping existing fallback PDF in public/."
+          fi
       - run: npm run build
         env:
           NODE_ENV: production

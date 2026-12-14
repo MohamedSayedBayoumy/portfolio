@@ -255,7 +255,7 @@ export function ContactDockPopover() {
               subtitle="See my code"
             />
             <LinkRow
-              href={contact.cvUrl}
+              href={withBasePath(contact.cvUrl)}
               download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
               onClick={handleCvClick}
               busy={isDownloading}
