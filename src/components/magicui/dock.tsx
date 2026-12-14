@@ -31,6 +31,8 @@ interface DockContextValue {
 
 const DockContext = createContext<DockContextValue | null>(null);
 
+const useDockContext = () => useContext(DockContext);
+
 const Dock = ({ className, children, magnification = DEFAULT_MAGNIFICATION, distance = DEFAULT_DISTANCE }: DockProps) => {
   const mouseX = useMotionValue(Infinity);
 
@@ -87,5 +89,5 @@ const DockIcon = ({ className, children }: DockIconProps) => {
   );
 };
 
-export { Dock, DockIcon };
+export { Dock, DockIcon, useDockContext };
 export type { DockProps, DockIconProps };

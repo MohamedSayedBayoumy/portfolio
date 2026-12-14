@@ -45,6 +45,10 @@ export const DATA = {
   contact: {
     email: "mohamedsayedbayoumy639@gmail.com",
     tel: "+201114205280",
+    telDisplay: "+20 111 420 5280",
+    whatsapp: "https://wa.me/201114205280",
+    cvUrl: "/Mohamed-Bayoumi-CV.pdf",
+    availability: "Available · Remote · Hybrid · On-site · Relocation",
     social: {
       GitHub: {
         name: "GitHub",

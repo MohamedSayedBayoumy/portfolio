@@ -1,4 +1,4 @@
-﻿import BlurFade from "@/components/magicui/blur-fade";
+import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
 
@@ -54,6 +54,13 @@ export default function ProjectsSection() {
                         </div>
                     ))}
                 </div>
+            </div>
+            <div className="mt-8 flex items-center gap-3 w-full">
+                <div className="h-px flex-1 min-w-6 bg-gradient-to-r from-transparent via-neutral-400/40 to-neutral-500/70 dark:via-white/25 dark:to-white/75 dark:drop-shadow-[0_0_6px_rgba(255,255,255,0.65)]" />
+                <p className="text-[11px] text-muted-foreground/85 text-center leading-snug sm:whitespace-nowrap">
+                    All apps &amp; media belong to their owners · Shown for my contributions only.
+                </p>
+                <div className="h-px flex-1 min-w-6 bg-gradient-to-l from-transparent via-neutral-400/40 to-neutral-500/70 dark:via-white/25 dark:to-white/75 dark:drop-shadow-[0_0_6px_rgba(255,255,255,0.65)]" />
             </div>
         </section>
     );
