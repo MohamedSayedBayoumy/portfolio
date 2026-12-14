@@ -4,7 +4,7 @@ import { HomeIcon, NotebookIcon } from "lucide-react";
 export const DATA = {
   name: "Mohamed Sayed Bayoumi",
   initials: "",
-  url: "https://mohamed-bayoumi.github.io/portfolio",
+  url: "https://mohamedsayedbayoumy.github.io/portfolio",
   location: "Cairo, Egypt",
   locationLink: "https://www.google.com/maps/place/Heliopolis,+Cairo,+Egypt",
   description:
