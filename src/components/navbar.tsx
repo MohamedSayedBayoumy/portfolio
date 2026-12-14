@@ -51,7 +51,7 @@ export default function Navbar() {
                     type="button"
                     aria-label="Home"
                     onClick={handleHomeClick}
-                    className="size-full rounded-full flex items-center justify-center cursor-pointer"
+                    className="h-auto w-auto p-0 rounded-full flex items-center justify-center cursor-pointer"
                   >
                     {dockIcon}
                   </button>
