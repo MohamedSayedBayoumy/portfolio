@@ -4,6 +4,12 @@ import { DATA } from "@/data/resume";
 
 const BLUR_FADE_DELAY = 0.04;
 
+// === Projects Section Width Controls (Edit these two values to adjust width) ===
+// Current default matches the rest of the page (max-w-2xl 672px - px-6 48px = 624px); increase (e.g. "720px", "780px", "840px") to widen ONLY Projects.
+const PROJECTS_MAX_WIDTH = "800px";
+// Outer left/right safety padding when the viewport is narrower than PROJECTS_MAX_WIDTH (matches layout px-6 = 1.5rem / 24px).
+const PROJECTS_OUTER_PADDING_X = "1.5rem";
+
 export default function ProjectsSection() {
     return (
         <section id="projects">
@@ -27,32 +33,40 @@ export default function ProjectsSection() {
 
                     </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start max-w-[800px] mx-auto">
-                    {[0, 1].map((col) => (
-                        <div key={col} className="flex flex-col gap-4">
-                            {DATA.projects.map((project, id) =>
-                                id % 2 === col ? (
-                                    <BlurFade
-                                        key={project.title}
-                                        delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                                    >
-                                        <ProjectCard
-                                            href={project.href}
-                                            title={project.title}
-                                            description={project.description}
-                                            dates={project.dates}
-                                            tags={project.technologies}
-                                            bullets={project.bullets}
-                                            mediaFit={project.mediaFit}
-                                            image={project.image}
-                                            video={project.video}
-                                            links={project.links}
-                                        />
-                                    </BlurFade>
-                                ) : null
-                            )}
-                        </div>
-                    ))}
+                <div
+                    style={{
+                        ["--projects-max-w" as string]: PROJECTS_MAX_WIDTH,
+                        ["--projects-px" as string]: PROJECTS_OUTER_PADDING_X,
+                    }}
+                    className="w-full md:relative md:left-1/2 md:w-[min(calc(100vw-var(--projects-px)*2),var(--projects-max-w))] md:-translate-x-1/2"
+                >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start w-full">
+                        {[0, 1].map((col) => (
+                            <div key={col} className="flex flex-col gap-4">
+                                {DATA.projects.map((project, id) =>
+                                    id % 2 === col ? (
+                                        <BlurFade
+                                            key={project.title}
+                                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+                                        >
+                                            <ProjectCard
+                                                href={project.href}
+                                                title={project.title}
+                                                description={project.description}
+                                                dates={project.dates}
+                                                tags={project.technologies}
+                                                bullets={project.bullets}
+                                                mediaFit={project.mediaFit}
+                                                image={project.image}
+                                                video={project.video}
+                                                links={project.links}
+                                            />
+                                        </BlurFade>
+                                    ) : null
+                                )}
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
             <div className="mt-8 flex items-center gap-3 w-full">
