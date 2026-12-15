@@ -72,11 +72,7 @@ function Tile({
   return (
     <a
       href={href}
-      {...(external
-        ? { target: "_blank", rel: "noopener noreferrer" }
-        : download
-          ? { rel: "noopener noreferrer" }
-          : {})}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...(download ? { download } : {})}
       {...(onClick ? { onClick, "aria-busy": !!busy } : {})}
       className="group flex flex-col items-center gap-2 focus-visible:outline-none"
@@ -125,6 +121,7 @@ export default function ContactSection() {
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
+  const dlStartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
 
@@ -141,11 +138,18 @@ export default function ContactSection() {
 
   useEffect(() => {
     mountedRef.current = true;
-    const resetOnPageShow = () => {
+    const clearDownloadTimers = () => {
+      if (dlStartTimer.current) {
+        clearTimeout(dlStartTimer.current);
+        dlStartTimer.current = null;
+      }
       if (dlTimer.current) {
         clearTimeout(dlTimer.current);
         dlTimer.current = null;
       }
+    };
+    const resetOnPageShow = () => {
+      clearDownloadTimers();
       downloadingRef.current = false;
       setIsDownloading(false);
     };
@@ -153,10 +157,7 @@ export default function ContactSection() {
     return () => {
       mountedRef.current = false;
       window.removeEventListener("pageshow", resetOnPageShow);
-      if (dlTimer.current) {
-        clearTimeout(dlTimer.current);
-        dlTimer.current = null;
-      }
+      clearDownloadTimers();
     };
   }, []);
 
@@ -170,7 +171,11 @@ export default function ContactSection() {
       }
 
       if (isIOSDevice()) {
-        startTimedSpinner(1500);
+        if (dlStartTimer.current) clearTimeout(dlStartTimer.current);
+        dlStartTimer.current = setTimeout(() => {
+          dlStartTimer.current = null;
+          if (mountedRef.current) startTimedSpinner(1500);
+        }, 0);
         return;
       }
 

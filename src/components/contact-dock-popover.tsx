@@ -71,9 +71,7 @@ function LinkRow({
       href={href}
       className={rowClass}
       {...(onClick ? { onClick, "aria-busy": !!busy } : {})}
-      {...(download
-        ? { download, rel: "noopener noreferrer" }
-        : { target: "_blank", rel: "noopener noreferrer" })}
+      {...(download ? { download } : { target: "_blank", rel: "noopener noreferrer" })}
     >
       <RowBody
         {...body}
@@ -144,6 +142,7 @@ export function ContactDockPopover() {
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
+  const dlStartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
 
@@ -160,11 +159,18 @@ export function ContactDockPopover() {
 
   useEffect(() => {
     mountedRef.current = true;
-    const resetOnPageShow = () => {
+    const clearDownloadTimers = () => {
+      if (dlStartTimer.current) {
+        clearTimeout(dlStartTimer.current);
+        dlStartTimer.current = null;
+      }
       if (dlTimer.current) {
         clearTimeout(dlTimer.current);
         dlTimer.current = null;
       }
+    };
+    const resetOnPageShow = () => {
+      clearDownloadTimers();
       downloadingRef.current = false;
       setIsDownloading(false);
     };
@@ -172,10 +178,7 @@ export function ContactDockPopover() {
     return () => {
       mountedRef.current = false;
       window.removeEventListener("pageshow", resetOnPageShow);
-      if (dlTimer.current) {
-        clearTimeout(dlTimer.current);
-        dlTimer.current = null;
-      }
+      clearDownloadTimers();
     };
   }, []);
 
@@ -189,7 +192,11 @@ export function ContactDockPopover() {
       }
 
       if (isIOSDevice()) {
-        startTimedSpinner(1500);
+        if (dlStartTimer.current) clearTimeout(dlStartTimer.current);
+        dlStartTimer.current = setTimeout(() => {
+          dlStartTimer.current = null;
+          if (mountedRef.current) startTimedSpinner(1500);
+        }, 0);
         return;
       }
 

@@ -1,9 +1,11 @@
 export function isIOSDevice(): boolean {
   if (typeof navigator === "undefined") return false;
-  return (
-    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-  );
+  const ua = navigator.userAgent || "";
+  const isAppleMobile = /iPad|iPhone|iPod/.test(ua);
+  const isIPadOSOrDesktopMode =
+    (/Macintosh/.test(ua) || navigator.platform === "MacIntel") &&
+    navigator.maxTouchPoints > 1;
+  return isAppleMobile || isIPadOSOrDesktopMode;
 }
 
 export function isInAppBrowser(): boolean {
