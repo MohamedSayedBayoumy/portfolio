@@ -11,7 +11,12 @@ import {
 import { CheckIcon, CopyIcon, DownloadIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
-import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
+import {
+  downloadCvFile,
+  isIOSDevice,
+  isInAppBrowser,
+  prefetchIosCvBlobUrl,
+} from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 type Field = "email" | "tel";
@@ -118,6 +123,19 @@ export default function ContactSection() {
 
   const { contact } = DATA;
   const cvHref = withBasePath(contact.cvUrl);
+  const [iosBlobHref, setIosBlobHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void prefetchIosCvBlobUrl(cvHref).then((blobUrl) => {
+      if (active && blobUrl) {
+        setIosBlobHref(blobUrl);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [cvHref]);
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
@@ -302,7 +320,7 @@ export default function ContactSection() {
             <Icons.github className="size-5" />
           </Tile>
           <Tile
-            href={cvHref}
+            href={iosBlobHref ?? cvHref}
             label="CV"
             tileClass={neutralTile}
             external={false}

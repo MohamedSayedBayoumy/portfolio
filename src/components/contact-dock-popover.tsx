@@ -12,7 +12,12 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, Loader2, MailIcon 
 import { Icons } from "@/components/icons";
 import { useDockContext } from "@/components/magicui/dock";
 import { DATA } from "@/data/resume";
-import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
+import {
+  downloadCvFile,
+  isIOSDevice,
+  isInAppBrowser,
+  prefetchIosCvBlobUrl,
+} from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 const CLOSE_DELAY = 150;
@@ -139,6 +144,19 @@ export function ContactDockPopover() {
 
   const { contact } = DATA;
   const cvHref = withBasePath(contact.cvUrl);
+  const [iosBlobHref, setIosBlobHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void prefetchIosCvBlobUrl(cvHref).then((blobUrl) => {
+      if (active && blobUrl) {
+        setIosBlobHref(blobUrl);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [cvHref]);
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
@@ -329,7 +347,7 @@ export function ContactDockPopover() {
               subtitle="See my code"
             />
             <LinkRow
-              href={cvHref}
+              href={iosBlobHref ?? cvHref}
               download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
               onClick={handleCvClick}
               busy={isDownloading}

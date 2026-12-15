@@ -14,6 +14,33 @@ export function isInAppBrowser(): boolean {
   return /LinkedInApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|MicroMessenger/i.test(ua);
 }
 
+let iosBlobUrlCache: string | null = null;
+let iosBlobPromise: Promise<string | null> | null = null;
+
+export function prefetchIosCvBlobUrl(url: string): Promise<string | null> {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (!isIOSDevice() || isInAppBrowser()) return Promise.resolve(null);
+  if (iosBlobUrlCache) return Promise.resolve(iosBlobUrlCache);
+  if (iosBlobPromise) return iosBlobPromise;
+
+  iosBlobPromise = fetch(url, { cache: "no-cache" })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.arrayBuffer();
+    })
+    .then((buffer) => {
+      const blob = new Blob([buffer], { type: "application/octet-stream" });
+      iosBlobUrlCache = URL.createObjectURL(blob);
+      return iosBlobUrlCache;
+    })
+    .catch(() => {
+      iosBlobPromise = null;
+      return null;
+    });
+
+  return iosBlobPromise;
+}
+
 export async function downloadCvFile(
   url: string,
   filename = "Mohamed_Bayoumy_Flutter_Engineer.pdf",
