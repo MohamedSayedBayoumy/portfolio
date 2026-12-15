@@ -1,10 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, Loader2, MailIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { useDockContext } from "@/components/magicui/dock";
 import { DATA } from "@/data/resume";
+import { downloadCvFile } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 const CLOSE_DELAY = 150;
@@ -50,7 +58,7 @@ function LinkRow({
   ...body
 }: {
   href: string;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   busy?: boolean;
   download?: boolean | string;
   tileClass: string;
@@ -131,19 +139,39 @@ export function ContactDockPopover() {
     [],
   );
 
+  const { contact } = DATA;
+  const cvHref = withBasePath(contact.cvUrl);
+
   const [isDownloading, setIsDownloading] = useState(false);
-  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (dlTimer.current) clearTimeout(dlTimer.current);
-    },
-    [],
-  );
-  const handleCvClick = useCallback(() => {
-    setIsDownloading(true);
-    if (dlTimer.current) clearTimeout(dlTimer.current);
-    dlTimer.current = setTimeout(() => setIsDownloading(false), 2500);
+  const downloadingRef = useRef(false);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
+
+  const handleCvClick = useCallback(
+    async (e: MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      if (downloadingRef.current) return;
+      downloadingRef.current = true;
+      setIsDownloading(true);
+      try {
+        await Promise.all([
+          downloadCvFile(cvHref),
+          new Promise((resolve) => setTimeout(resolve, 900)),
+        ]);
+      } finally {
+        downloadingRef.current = false;
+        if (mountedRef.current) {
+          setIsDownloading(false);
+        }
+      }
+    },
+    [cvHref],
+  );
 
   const copyEmail = useCallback(async () => {
     try {
@@ -155,8 +183,6 @@ export function ContactDockPopover() {
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(false), 1500);
   }, []);
-
-  const { contact } = DATA;
 
   return (
     <div
@@ -255,7 +281,7 @@ export function ContactDockPopover() {
               subtitle="See my code"
             />
             <LinkRow
-              href={withBasePath(contact.cvUrl)}
+              href={cvHref}
               download="Mohamed_Bayoumy_Flutter_Engineer.pdf"
               onClick={handleCvClick}
               busy={isDownloading}

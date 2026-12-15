@@ -1,9 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { CheckIcon, CopyIcon, DownloadIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
+import { downloadCvFile } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 type Field = "email" | "tel";
@@ -57,7 +65,7 @@ function Tile({
   tileClass: string;
   external?: boolean;
   download?: boolean | string;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   busy?: boolean;
   children: ReactNode;
 }) {
@@ -112,19 +120,39 @@ export default function ContactSection() {
     [],
   );
 
+  const { contact } = DATA;
+  const cvHref = withBasePath(contact.cvUrl);
+
   const [isDownloading, setIsDownloading] = useState(false);
-  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (dlTimer.current) clearTimeout(dlTimer.current);
-    },
-    [],
-  );
-  const handleCvClick = useCallback(() => {
-    setIsDownloading(true);
-    if (dlTimer.current) clearTimeout(dlTimer.current);
-    dlTimer.current = setTimeout(() => setIsDownloading(false), 2500);
+  const downloadingRef = useRef(false);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
+
+  const handleCvClick = useCallback(
+    async (e: MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      if (downloadingRef.current) return;
+      downloadingRef.current = true;
+      setIsDownloading(true);
+      try {
+        await Promise.all([
+          downloadCvFile(cvHref),
+          new Promise((resolve) => setTimeout(resolve, 900)),
+        ]);
+      } finally {
+        downloadingRef.current = false;
+        if (mountedRef.current) {
+          setIsDownloading(false);
+        }
+      }
+    },
+    [cvHref],
+  );
 
   const copy = useCallback(async (field: Field, value: string) => {
     try {
@@ -137,7 +165,6 @@ export default function ContactSection() {
     timer.current = setTimeout(() => setCopiedField(null), 1500);
   }, []);
 
-  const { contact } = DATA;
   const pill =
     "inline-flex max-w-full min-w-0 items-center gap-3 rounded-full border border-border/60 dark:border-white/10 bg-background/70 dark:bg-white/[0.025] pl-2 pr-3.5 py-2";
   const iconBadge =
@@ -229,7 +256,7 @@ export default function ContactSection() {
             <Icons.github className="size-5" />
           </Tile>
           <Tile
-            href={withBasePath(contact.cvUrl)}
+            href={cvHref}
             label="CV"
             tileClass={neutralTile}
             external={false}
