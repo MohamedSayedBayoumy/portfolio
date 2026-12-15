@@ -267,10 +267,25 @@ export function ContactDockPopover() {
           </div>
 
           {/* Seamless pointer notch */}
-          <span
+          <svg
             aria-hidden
-            className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-b border-r border-border bg-popover dark:border-white/80 dark:bg-[#101114]"
-          />
+            width="26"
+            height="8"
+            viewBox="0 0 26 8"
+            fill="none"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-[7px]"
+          >
+            <path
+              d="M 0 0 L 26 0 L 26 0.75 C 20.5 0.75, 17.5 7.25, 13 7.25 C 8.5 7.25, 5.5 0.75, 0 0.75 Z"
+              className="fill-popover dark:fill-[#101114]"
+            />
+            <path
+              d="M 0 0.75 C 5.5 0.75, 8.5 7.25, 13 7.25 C 17.5 7.25, 20.5 0.75, 26 0.75"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              className="stroke-border dark:stroke-white/80"
+            />
+          </svg>
         </div>
       </div>
     </div>

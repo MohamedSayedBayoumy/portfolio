@@ -22,12 +22,51 @@ export default function Page() {
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
+              <style>{`
+                @keyframes brush-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+                .brush-reveal { animation: brush-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both; }
+                @media (prefers-reduced-motion: reduce) { .brush-reveal { animation: none; } }
+              `}</style>
+              <BlurFade delay={BLUR_FADE_DELAY} yOffset={8}>
+                <h1 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl">
+                  {"Hi, I'm "}
+                  <span className="relative inline-block">
+                    <span className="relative z-10">{DATA.name.split(" ")[0]}</span>
+                    <span
+                      aria-hidden="true"
+                      className="brush-reveal pointer-events-none absolute -left-[3%] bottom-[0.04em] z-0 h-[0.34em] w-[106%] select-none"
+                    >
+                      <svg
+                        viewBox="0 0 240 28"
+                        preserveAspectRatio="none"
+                        className="h-full w-full overflow-visible text-[#93C5FD] dark:text-[#2563EB]"
+                      >
+                        <defs>
+                          <filter id="brush-rough" x="-5%" y="-30%" width="110%" height="160%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="2" seed="7" result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+                          </filter>
+                        </defs>
+                        <g filter="url(#brush-rough)" fill="currentColor">
+                          <path d="M4 15 L10 9 L60 7 L150 5 L225 6 L236 9 L231 13 L238 16 L226 19 L140 22 L60 23 L12 22 L6 20 Z" />
+                          <path
+                            className="text-[#60A5FA] dark:text-[#3B82F6]"
+                            d="M14 12 L90 10 L180 9 L232 11 L224 14 L150 15 L70 16 L16 16 Z"
+                            fill="currentColor"
+                          />
+                          <path d="M0 18 L18 17 L16 19 L2 20 Z M232 8 L240 7 L238 9 L230 10 Z M20 24 L110 24 L200 23 L196 25 L110 26 L24 26 Z" opacity="0.8" />
+                        </g>
+                        <g className="text-[#60A5FA] dark:text-[#3B82F6]" stroke="currentColor" strokeLinecap="round" fill="none" opacity="0.85">
+                          <path d="M8 13 L70 11" strokeWidth="0.8" />
+                          <path d="M30 20 L120 19" strokeWidth="0.7" />
+                          <path d="M100 8 L200 7" strokeWidth="0.8" />
+                          <path d="M150 18 L228 17" strokeWidth="0.7" />
+                        </g>
+                      </svg>
+                    </span>
+                  </span>
+                </h1>
+              </BlurFade>
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl "
                 delay={BLUR_FADE_DELAY}
