@@ -1,3 +1,6 @@
+export const DRIVE_CV_VIEW_URL =
+  "https://drive.google.com/file/d/1K8i69zwu6PUs6w_r2dNVfkMccHIy5KxL/view";
+
 export function isIOSDevice(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent || "";
@@ -13,14 +16,7 @@ export function isIOSDevice(): boolean {
 export function isInAppBrowser(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent || "";
-  if (/LinkedInApp|FBAN|FBAV|FB_IAB|Instagram|Twitter|Line\/|Snapchat|MicroMessenger/i.test(ua)) {
-    return true;
-  }
-  // Generic iOS WKWebView (AppleWebKit without Safari or known third-party iOS browsers)
-  if (isIOSDevice() && /AppleWebKit/i.test(ua) && !/Safari|CriOS|FxiOS|EdgiOS/i.test(ua)) {
-    return true;
-  }
-  return false;
+  return /LinkedInApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|MicroMessenger/i.test(ua);
 }
 
 export async function downloadCvFile(

@@ -11,7 +11,12 @@ import {
 import { CheckIcon, CopyIcon, DownloadIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
-import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
+import {
+  DRIVE_CV_VIEW_URL,
+  downloadCvFile,
+  isIOSDevice,
+  isInAppBrowser,
+} from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 type Field = "email" | "tel";
@@ -129,12 +134,10 @@ export default function ContactSection() {
   const mountedRef = useRef(true);
 
   const startTimedSpinner = useCallback((ms = 1500) => {
-    downloadingRef.current = true;
     setIsDownloading(true);
     if (dlTimer.current) clearTimeout(dlTimer.current);
     dlTimer.current = setTimeout(() => {
       dlTimer.current = null;
-      downloadingRef.current = false;
       if (mountedRef.current) {
         setIsDownloading(false);
       }
@@ -163,41 +166,48 @@ export default function ContactSection() {
   }, []);
 
   const handleCvClick = useCallback(
-    async (e: MouseEvent<HTMLAnchorElement>) => {
-      if (isInAppBrowser()) {
+    (e: MouseEvent<HTMLAnchorElement>) => {
+      const ios = isIOSDevice();
+      const inApp = isInAppBrowser();
+
+      if (ios && inApp) {
         e.preventDefault();
-        if (downloadingRef.current) return;
+        startTimedSpinner(1500);
+        window.location.assign(DRIVE_CV_VIEW_URL);
+        return;
+      }
+
+      if (ios) {
+        startTimedSpinner(1500);
+        return;
+      }
+
+      if (inApp) {
+        e.preventDefault();
         startTimedSpinner(1500);
         window.location.assign(cvHref);
         return;
       }
 
-      if (isIOSDevice()) {
-        if (downloadingRef.current) {
-          e.preventDefault();
-          return;
-        }
-        startTimedSpinner(1500);
-        return;
-      }
-
       e.preventDefault();
-      if (downloadingRef.current) return;
+      if (downloadingRef.current || isDownloading) return;
       downloadingRef.current = true;
       setIsDownloading(true);
-      try {
-        await Promise.all([
-          downloadCvFile(cvHref),
-          new Promise((resolve) => setTimeout(resolve, 900)),
-        ]);
-      } finally {
-        downloadingRef.current = false;
-        if (mountedRef.current) {
-          setIsDownloading(false);
+      void (async () => {
+        try {
+          await Promise.all([
+            downloadCvFile(cvHref),
+            new Promise((resolve) => setTimeout(resolve, 900)),
+          ]);
+        } finally {
+          downloadingRef.current = false;
+          if (mountedRef.current) {
+            setIsDownloading(false);
+          }
         }
-      }
+      })();
     },
-    [cvHref, startTimedSpinner],
+    [cvHref, isDownloading, startTimedSpinner],
   );
 
   const copy = useCallback(async (field: Field, value: string) => {
