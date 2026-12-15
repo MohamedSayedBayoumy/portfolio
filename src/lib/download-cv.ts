@@ -1,3 +1,28 @@
+export function isIOSDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/i.test(ua)) {
+    return true;
+  }
+  return (
+    (/Macintosh/i.test(ua) || navigator.platform === "MacIntel") &&
+    navigator.maxTouchPoints > 1
+  );
+}
+
+export function isInAppBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/LinkedInApp|FBAN|FBAV|FB_IAB|Instagram|Twitter|Line\/|Snapchat|MicroMessenger/i.test(ua)) {
+    return true;
+  }
+  // Generic iOS WKWebView (AppleWebKit without Safari or known third-party iOS browsers)
+  if (isIOSDevice() && /AppleWebKit/i.test(ua) && !/Safari|CriOS|FxiOS|EdgiOS/i.test(ua)) {
+    return true;
+  }
+  return false;
+}
+
 export async function downloadCvFile(
   url: string,
   filename = "Mohamed_Bayoumy_Flutter_Engineer.pdf",

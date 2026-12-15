@@ -11,7 +11,7 @@ import {
 import { CheckIcon, CopyIcon, DownloadIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
-import { downloadCvFile } from "@/lib/download-cv";
+import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 type Field = "email" | "tel";
@@ -125,16 +125,62 @@ export default function ContactSection() {
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
+  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
+
+  const startTimedSpinner = useCallback((ms = 1500) => {
+    downloadingRef.current = true;
+    setIsDownloading(true);
+    if (dlTimer.current) clearTimeout(dlTimer.current);
+    dlTimer.current = setTimeout(() => {
+      dlTimer.current = null;
+      downloadingRef.current = false;
+      if (mountedRef.current) {
+        setIsDownloading(false);
+      }
+    }, ms);
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
+    const resetOnPageShow = () => {
+      if (dlTimer.current) {
+        clearTimeout(dlTimer.current);
+        dlTimer.current = null;
+      }
+      downloadingRef.current = false;
+      setIsDownloading(false);
+    };
+    window.addEventListener("pageshow", resetOnPageShow);
     return () => {
       mountedRef.current = false;
+      window.removeEventListener("pageshow", resetOnPageShow);
+      if (dlTimer.current) {
+        clearTimeout(dlTimer.current);
+        dlTimer.current = null;
+      }
     };
   }, []);
 
   const handleCvClick = useCallback(
     async (e: MouseEvent<HTMLAnchorElement>) => {
+      if (isInAppBrowser()) {
+        e.preventDefault();
+        if (downloadingRef.current) return;
+        startTimedSpinner(1500);
+        window.location.assign(cvHref);
+        return;
+      }
+
+      if (isIOSDevice()) {
+        if (downloadingRef.current) {
+          e.preventDefault();
+          return;
+        }
+        startTimedSpinner(1500);
+        return;
+      }
+
       e.preventDefault();
       if (downloadingRef.current) return;
       downloadingRef.current = true;
@@ -151,7 +197,7 @@ export default function ContactSection() {
         }
       }
     },
-    [cvHref],
+    [cvHref, startTimedSpinner],
   );
 
   const copy = useCallback(async (field: Field, value: string) => {

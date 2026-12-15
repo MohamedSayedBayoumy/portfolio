@@ -12,7 +12,7 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, Loader2, MailIcon 
 import { Icons } from "@/components/icons";
 import { useDockContext } from "@/components/magicui/dock";
 import { DATA } from "@/data/resume";
-import { downloadCvFile } from "@/lib/download-cv";
+import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 const CLOSE_DELAY = 150;
@@ -144,16 +144,62 @@ export function ContactDockPopover() {
 
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadingRef = useRef(false);
+  const dlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
+
+  const startTimedSpinner = useCallback((ms = 1500) => {
+    downloadingRef.current = true;
+    setIsDownloading(true);
+    if (dlTimer.current) clearTimeout(dlTimer.current);
+    dlTimer.current = setTimeout(() => {
+      dlTimer.current = null;
+      downloadingRef.current = false;
+      if (mountedRef.current) {
+        setIsDownloading(false);
+      }
+    }, ms);
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
+    const resetOnPageShow = () => {
+      if (dlTimer.current) {
+        clearTimeout(dlTimer.current);
+        dlTimer.current = null;
+      }
+      downloadingRef.current = false;
+      setIsDownloading(false);
+    };
+    window.addEventListener("pageshow", resetOnPageShow);
     return () => {
       mountedRef.current = false;
+      window.removeEventListener("pageshow", resetOnPageShow);
+      if (dlTimer.current) {
+        clearTimeout(dlTimer.current);
+        dlTimer.current = null;
+      }
     };
   }, []);
 
   const handleCvClick = useCallback(
     async (e: MouseEvent<HTMLAnchorElement>) => {
+      if (isInAppBrowser()) {
+        e.preventDefault();
+        if (downloadingRef.current) return;
+        startTimedSpinner(1500);
+        window.location.assign(cvHref);
+        return;
+      }
+
+      if (isIOSDevice()) {
+        if (downloadingRef.current) {
+          e.preventDefault();
+          return;
+        }
+        startTimedSpinner(1500);
+        return;
+      }
+
       e.preventDefault();
       if (downloadingRef.current) return;
       downloadingRef.current = true;
@@ -170,7 +216,7 @@ export function ContactDockPopover() {
         }
       }
     },
-    [cvHref],
+    [cvHref, startTimedSpinner],
   );
 
   const copyEmail = useCallback(async () => {
