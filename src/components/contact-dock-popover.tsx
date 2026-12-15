@@ -12,12 +12,7 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, Loader2, MailIcon 
 import { Icons } from "@/components/icons";
 import { useDockContext } from "@/components/magicui/dock";
 import { DATA } from "@/data/resume";
-import {
-  DRIVE_CV_VIEW_URL,
-  downloadCvFile,
-  isIOSDevice,
-  isInAppBrowser,
-} from "@/lib/download-cv";
+import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 const CLOSE_DELAY = 150;
@@ -186,25 +181,15 @@ export function ContactDockPopover() {
 
   const handleCvClick = useCallback(
     (e: MouseEvent<HTMLAnchorElement>) => {
-      const ios = isIOSDevice();
-      const inApp = isInAppBrowser();
-
-      if (ios && inApp) {
-        e.preventDefault();
-        startTimedSpinner(1500);
-        window.location.assign(DRIVE_CV_VIEW_URL);
-        return;
-      }
-
-      if (ios) {
-        startTimedSpinner(1500);
-        return;
-      }
-
-      if (inApp) {
+      if (isInAppBrowser()) {
         e.preventDefault();
         startTimedSpinner(1500);
         window.location.assign(cvHref);
+        return;
+      }
+
+      if (isIOSDevice()) {
+        startTimedSpinner(1500);
         return;
       }
 

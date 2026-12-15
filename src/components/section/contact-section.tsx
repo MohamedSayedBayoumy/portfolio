@@ -11,12 +11,7 @@ import {
 import { CheckIcon, CopyIcon, DownloadIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { DATA } from "@/data/resume";
-import {
-  DRIVE_CV_VIEW_URL,
-  downloadCvFile,
-  isIOSDevice,
-  isInAppBrowser,
-} from "@/lib/download-cv";
+import { downloadCvFile, isIOSDevice, isInAppBrowser } from "@/lib/download-cv";
 import { withBasePath } from "@/lib/utils";
 
 type Field = "email" | "tel";
@@ -167,25 +162,15 @@ export default function ContactSection() {
 
   const handleCvClick = useCallback(
     (e: MouseEvent<HTMLAnchorElement>) => {
-      const ios = isIOSDevice();
-      const inApp = isInAppBrowser();
-
-      if (ios && inApp) {
-        e.preventDefault();
-        startTimedSpinner(1500);
-        window.location.assign(DRIVE_CV_VIEW_URL);
-        return;
-      }
-
-      if (ios) {
-        startTimedSpinner(1500);
-        return;
-      }
-
-      if (inApp) {
+      if (isInAppBrowser()) {
         e.preventDefault();
         startTimedSpinner(1500);
         window.location.assign(cvHref);
+        return;
+      }
+
+      if (isIOSDevice()) {
+        startTimedSpinner(1500);
         return;
       }
 

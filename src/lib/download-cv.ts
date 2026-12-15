@@ -1,15 +1,8 @@
-export const DRIVE_CV_VIEW_URL =
-  "https://drive.google.com/file/d/1K8i69zwu6PUs6w_r2dNVfkMccHIy5KxL/view";
-
 export function isIOSDevice(): boolean {
   if (typeof navigator === "undefined") return false;
-  const ua = navigator.userAgent || "";
-  if (/iPad|iPhone|iPod/i.test(ua)) {
-    return true;
-  }
   return (
-    (/Macintosh/i.test(ua) || navigator.platform === "MacIntel") &&
-    navigator.maxTouchPoints > 1
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
   );
 }
 
