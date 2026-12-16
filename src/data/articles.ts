@@ -47,7 +47,7 @@ export const ARTICLES: ArticleItem[] = [
       "Immediate retries from thousands of clients can turn a minor hiccup into a full outage. Let’s fix it with exponential backoff, caps, and jitter.",
     url: "https://www.linkedin.com/pulse/exponential-backoff-mohamed-sayed-bayoumy-5valf/",
     hashtags: ["#Networking", "#SystemDesign"],
-    image: "", // e.g. "/articles/exponential-backoff.webp" (resolved via withBasePath)
+    image: "/articles/DDoS.jpeg", // e.g. "/articles/exponential-backoff.webp" (resolved via withBasePath)
   },
   {
     id: "server-controlled-caching",
