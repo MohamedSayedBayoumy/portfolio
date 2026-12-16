@@ -104,7 +104,7 @@ export default function ArticlesSection() {
   const isHoveredRef = useRef(false);
   const isFocusedRef = useRef(false);
   const isTouchingRef = useRef(false);
-  const isPointerDownRef = useRef(false);
+  const isMouseDownRef = useRef(false);
   const isReducedMotionRef = useRef(false);
   const manualPauseUntilRef = useRef(0);
 
@@ -133,9 +133,17 @@ export default function ArticlesSection() {
     const second = secondSetRef.current;
     if (!first || !second) return;
 
-    const distance = second.offsetLeft - first.offsetLeft;
-    if (distance > 0) {
-      singleSetWidthRef.current = distance;
+    const offsetDistance = second.offsetLeft - first.offsetLeft;
+    if (offsetDistance > 0) {
+      singleSetWidthRef.current = offsetDistance;
+      return;
+    }
+
+    const rectDistance = Math.round(
+      second.getBoundingClientRect().left - first.getBoundingClientRect().left
+    );
+    if (rectDistance > 0) {
+      singleSetWidthRef.current = rectDistance;
     }
   }, []);
 
@@ -161,6 +169,7 @@ export default function ArticlesSection() {
       } else if (
         allowLowWrap &&
         lowThreshold > 0 &&
+        el.scrollLeft >= 0 &&
         el.scrollLeft < lowThreshold &&
         el.scrollLeft + setWidth <= maxScroll
       ) {
@@ -170,7 +179,7 @@ export default function ArticlesSection() {
     [getWrapBounds]
   );
 
-  // Delta-time rAF continuous auto-scroll (consistent across 60Hz & 120Hz+)
+  // Delta-time rAF continuous auto-scroll (consistent across 60Hz, 120Hz, and iOS Safari)
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
@@ -187,29 +196,51 @@ export default function ArticlesSection() {
     if (firstSetRef.current) resizeObserver.observe(firstSetRef.current);
     resizeObserver.observe(el);
 
-    const handleWindowPointerUp = () => {
-      if (dragStateRef.current.active || isPointerDownRef.current) {
+    const resetTransientInteraction = () => {
+      if (dragStateRef.current.active || isMouseDownRef.current) {
         dragStateRef.current.active = false;
-        isPointerDownRef.current = false;
+        dragStateRef.current.hasDragged = false;
+        isMouseDownRef.current = false;
         setIsDragging(false);
       }
+      if (isTouchingRef.current) {
+        isTouchingRef.current = false;
+      }
     };
-    window.addEventListener("pointerup", handleWindowPointerUp);
-    window.addEventListener("blur", handleWindowPointerUp);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        resetTransientInteraction();
+        isHoveredRef.current = false;
+      }
+    };
+
+    window.addEventListener("pointerup", resetTransientInteraction, { passive: true });
+    window.addEventListener("pointercancel", resetTransientInteraction, { passive: true });
+    window.addEventListener("touchend", resetTransientInteraction, { passive: true });
+    window.addEventListener("touchcancel", resetTransientInteraction, { passive: true });
+    window.addEventListener("blur", resetTransientInteraction);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     let rafId = 0;
     let lastTime = performance.now();
 
-    const tick = (now: number) => {
+    const tick = () => {
+      // Use performance.now() consistently (avoids WebKit rAF vs performance.now clock skew)
+      const now = performance.now();
       const dtMs = Math.min(Math.max(now - lastTime, 0), MAX_FRAME_DELTA_MS);
       lastTime = now;
+
+      if (singleSetWidthRef.current <= 0) {
+        measureSingleSetWidth();
+      }
 
       const isPaused =
         isReducedMotionRef.current ||
         isHoveredRef.current ||
         isFocusedRef.current ||
         isTouchingRef.current ||
-        isPointerDownRef.current ||
+        isMouseDownRef.current ||
         document.hidden ||
         now < manualPauseUntilRef.current;
 
@@ -237,31 +268,38 @@ export default function ArticlesSection() {
       window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       mediaQuery.removeEventListener("change", handleMotionChange);
-      window.removeEventListener("pointerup", handleWindowPointerUp);
-      window.removeEventListener("blur", handleWindowPointerUp);
+      window.removeEventListener("pointerup", resetTransientInteraction);
+      window.removeEventListener("pointercancel", resetTransientInteraction);
+      window.removeEventListener("touchend", resetTransientInteraction);
+      window.removeEventListener("touchcancel", resetTransientInteraction);
+      window.removeEventListener("blur", resetTransientInteraction);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [measureSingleSetWidth, wrapScroll]);
 
   const handleTrackPointerEnter = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "touch") {
+    if (e.pointerType === "mouse") {
       isHoveredRef.current = true;
     }
   }, []);
 
   const handleTrackPointerLeave = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "touch") {
+    if (e.pointerType === "mouse") {
       isHoveredRef.current = false;
     }
   }, []);
 
   const handleCardPointerEnter = useCallback((e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "touch") {
+    if (e.pointerType === "mouse") {
       isHoveredRef.current = true;
     }
   }, []);
 
-  const handleFocus = useCallback(() => {
-    isFocusedRef.current = true;
+  const handleFocus = useCallback((e: FocusEvent<HTMLDivElement>) => {
+    // Only pause on keyboard focus so mobile taps don't leave focus-pause stuck
+    if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+      isFocusedRef.current = true;
+    }
   }, []);
 
   const handleBlur = useCallback((e: FocusEvent<HTMLDivElement>) => {
@@ -272,24 +310,12 @@ export default function ArticlesSection() {
 
   const handleTouchStart = useCallback(() => {
     isTouchingRef.current = true;
+    isHoveredRef.current = false;
     pauseForManualInteraction();
-
-    // If starting a touch swipe at the very left edge, silently shift by one copy
-    // so backward (left-to-right) swipes work seamlessly from frame 0.
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const { setWidth, maxScroll, lowThreshold } = getWrapBounds(el);
-    if (setWidth > 0 && lowThreshold > 0 && el.scrollLeft <= lowThreshold && el.scrollLeft + setWidth <= maxScroll) {
-      expectingProgrammaticScrollRef.current = true;
-      el.scrollLeft += setWidth;
-      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
-      prevScrollLeftRef.current = el.scrollLeft;
-    }
-  }, [getWrapBounds, pauseForManualInteraction]);
+  }, [pauseForManualInteraction]);
 
   const handleTouchEnd = useCallback(() => {
     isTouchingRef.current = false;
-    isPointerDownRef.current = false;
     pauseForManualInteraction();
   }, [pauseForManualInteraction]);
 
@@ -338,10 +364,14 @@ export default function ArticlesSection() {
     const scrollingBackward = current < prevScrollLeftRef.current;
     pauseForManualInteraction();
 
-    wrapScroll(el, scrollingBackward);
-    if (el.scrollLeft !== current) {
-      expectingProgrammaticScrollRef.current = true;
-      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+    // Avoid mutating scrollLeft mid-touch on iOS Safari (interrupts native touch drag);
+    // wrap smoothly once finger lifts / during coasting or desktop scrolling.
+    if (!isTouchingRef.current) {
+      wrapScroll(el, scrollingBackward);
+      if (el.scrollLeft !== current) {
+        expectingProgrammaticScrollRef.current = true;
+        lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+      }
     }
     prevScrollLeftRef.current = el.scrollLeft;
   }, [pauseForManualInteraction, wrapScroll]);
@@ -351,10 +381,11 @@ export default function ArticlesSection() {
       const el = scrollContainerRef.current;
       if (!el) return;
 
-      isPointerDownRef.current = true;
-      pauseForManualInteraction();
-
+      // Only track mouse drag here; native touch gestures are handled by browser + touch events
       if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+      isMouseDownRef.current = true;
+      pauseForManualInteraction();
 
       dragStateRef.current = {
         active: true,
@@ -411,9 +442,11 @@ export default function ArticlesSection() {
 
   const finishPointerDrag = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== "mouse") return;
+
       const el = scrollContainerRef.current;
       const drag = dragStateRef.current;
-      isPointerDownRef.current = false;
+      isMouseDownRef.current = false;
 
       if (!drag.active) return;
       const didDrag = drag.hasDragged;
@@ -470,12 +503,13 @@ export default function ArticlesSection() {
       </div>
 
       {/* Full-Viewport Breakout Infinite Marquee Strip */}
-      <div className="pointer-events-none relative ml-[calc(50%-50vw)] w-screen -mb-14 sm:-mb-16">
+      <div className="relative ml-[calc(50%-50vw)] w-screen -mb-14">
         <div className="articles-marquee-mask w-full">
           <div
             ref={scrollContainerRef}
             role="region"
             aria-label="Technical articles horizontal carousel"
+            style={{ touchAction: "pan-x pan-y", WebkitOverflowScrolling: "touch" }}
             onPointerEnter={handleTrackPointerEnter}
             onPointerLeave={handleTrackPointerLeave}
             onFocus={handleFocus}
@@ -493,11 +527,11 @@ export default function ArticlesSection() {
             onClickCapture={handleClickCapture}
             onDragStart={(e) => e.preventDefault()}
             className={cn(
-              "no-scrollbar w-full overflow-x-auto overflow-y-hidden pt-8 pb-14 sm:pt-10 sm:pb-16 select-none",
+              "no-scrollbar w-full overflow-x-auto overflow-y-hidden overscroll-x-contain pt-8 pb-14 sm:pt-10 sm:pb-14 select-none",
               isDragging ? "cursor-grabbing" : "cursor-grab"
             )}
           >
-            <div className="pointer-events-auto flex w-max flex-nowrap items-start gap-7">
+            <div className="flex w-max flex-nowrap items-start gap-7">
               {/* Primary Accessible Copy */}
               <div
                 ref={firstSetRef}
