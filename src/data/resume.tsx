@@ -201,7 +201,7 @@ export const DATA = {
         { type: "Google Play", href: "https://play.google.com/store/apps/details?id=tech.tdh.teamstream" },
         { type: "App Store", href: "https://apps.apple.com/us/app/teamstream/id6748911105" },
       ],
-      image: "/applications/tdh.webp",
+      image: "/applications/main-TDH.jpg",
       video: "",
     },
     {

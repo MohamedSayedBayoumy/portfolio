@@ -1,6 +1,10 @@
+"use client";
+
 import BlurFade from "@/components/magicui/blur-fade";
+import { MediaLightbox, type LightboxMedia } from "@/components/media-lightbox";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
+import { useCallback, useState } from "react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -11,6 +15,12 @@ const PROJECTS_MAX_WIDTH = "800px";
 const PROJECTS_OUTER_PADDING_X = "1.5rem";
 
 export default function ProjectsSection() {
+    const [previewMedia, setPreviewMedia] = useState<LightboxMedia | null>(null);
+
+    const handleClosePreview = useCallback(() => {
+        setPreviewMedia(null);
+    }, []);
+
     return (
         <section id="projects">
             <div className="flex min-h-0 flex-col gap-y-8">
@@ -60,6 +70,8 @@ export default function ProjectsSection() {
                                                 image={project.image}
                                                 video={project.video}
                                                 links={project.links}
+                                                onPreviewMedia={setPreviewMedia}
+                                                isLightboxOpen={previewMedia !== null}
                                             />
                                         </BlurFade>
                                     ) : null
@@ -76,6 +88,7 @@ export default function ProjectsSection() {
                 </p>
                 <div className="h-px flex-1 min-w-6 bg-gradient-to-l from-transparent via-neutral-400/40 to-neutral-500/70 dark:via-white/25 dark:to-white/75 dark:drop-shadow-[0_0_6px_rgba(255,255,255,0.65)]" />
             </div>
+            <MediaLightbox media={previewMedia} onClose={handleClosePreview} />
         </section>
     );
 }
