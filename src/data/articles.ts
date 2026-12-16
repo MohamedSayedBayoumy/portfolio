@@ -74,7 +74,7 @@ export const ARTICLES: ArticleItem[] = [
       "Approving a PR is shared ownership, not skimming a diff. A practical checklist covering intent, edge cases, design fit, and real blockers.",
     url: "https://www.linkedin.com/pulse/code-review-before-you-approve-reject-mohamed-sayed-bayoumy-ch5pf/",
     hashtags: ["#CodeReview", "#SoftwareEngineering"],
-    image: "", // e.g. "/articles/code-review-checklist.webp" (resolved via withBasePath)
+    image: "/articles/codeReview.jpeg", // e.g. "/articles/code-review-checklist.webp" (resolved via withBasePath)
   },
   {
     id: "flutter-images-memory",
