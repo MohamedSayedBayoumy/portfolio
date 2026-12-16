@@ -275,16 +275,25 @@
   animation: torn-paper-float var(--paper-float-duration, 4.8s) ease-in-out infinite;
   will-change: transform;
 }
-.torn-paper-float:hover,
-.torn-paper-float:focus-within,
-.group:focus-within .torn-paper-float {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .torn-paper-float:hover,
+  .torn-paper-float:focus-within,
+  .group:focus-within .torn-paper-float {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .torn-paper-float {
     animation: none;
     will-change: auto;
   }
+}
+
+/* Suppress iOS Safari native long-press link/image callout on touch cards */
+.touch-callout-none {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Hide native scrollbars on horizontal marquee tracks */

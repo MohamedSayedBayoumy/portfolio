@@ -1,9 +1,22 @@
 "use client";
 
 import { cn, withBasePath } from "@/lib/utils";
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 
 export type TornPaperVariant = 0 | 1 | 2;
+
+const LONG_PRESS_DELAY_MS = 220;
+const TOUCH_MOVE_CANCEL_PX = 10;
 
 export interface TornPaperCardProps {
   children: ReactNode;
@@ -16,6 +29,7 @@ export interface TornPaperCardProps {
   floatDurationSec?: number;
   floatDelaySec?: number;
   floatDelayMs?: number;
+  isTouchMode?: boolean;
 }
 
 /**
@@ -185,8 +199,109 @@ export function TornPaperCard({
   floatDurationSec,
   floatDelaySec = 0,
   floatDelayMs,
+  isTouchMode = false,
 }: TornPaperCardProps) {
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
+  const [isHolding, setIsHolding] = useState(false);
+
+  const holdTimerRef = useRef<number | null>(null);
+  const touchStartRef = useRef({ x: 0, y: 0 });
+  const longPressTriggeredRef = useRef(false);
+  const movedRef = useRef(false);
+
+  const clearHoldTimer = useCallback(() => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isTouchMode) {
+      clearHoldTimer();
+      longPressTriggeredRef.current = false;
+      movedRef.current = false;
+    }
+    return clearHoldTimer;
+  }, [clearHoldTimer, isTouchMode]);
+
+  const handleTouchStart = useCallback(
+    (e: TouchEvent<HTMLDivElement>) => {
+      if (!isTouchMode) return;
+      clearHoldTimer();
+      setIsHolding(false);
+
+      if (e.touches.length !== 1) {
+        movedRef.current = true;
+        return;
+      }
+
+      const touch = e.touches[0];
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+      longPressTriggeredRef.current = false;
+      movedRef.current = false;
+
+      holdTimerRef.current = window.setTimeout(() => {
+        holdTimerRef.current = null;
+        if (!movedRef.current) {
+          longPressTriggeredRef.current = true;
+          setIsHolding(true);
+        }
+      }, LONG_PRESS_DELAY_MS);
+    },
+    [clearHoldTimer, isTouchMode]
+  );
+
+  const handleTouchMove = useCallback(
+    (e: TouchEvent<HTMLDivElement>) => {
+      if (!isTouchMode) return;
+      const touch = e.touches[0];
+      if (!touch) return;
+
+      const dx = touch.clientX - touchStartRef.current.x;
+      const dy = touch.clientY - touchStartRef.current.y;
+      if (Math.hypot(dx, dy) > TOUCH_MOVE_CANCEL_PX) {
+        clearHoldTimer();
+        movedRef.current = true;
+        setIsHolding(false);
+      }
+    },
+    [clearHoldTimer, isTouchMode]
+  );
+
+  const handleTouchEndOrCancel = useCallback(() => {
+    if (!isTouchMode) return;
+    clearHoldTimer();
+    setIsHolding(false);
+  }, [clearHoldTimer, isTouchMode]);
+
+  const handleClick = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (!isTouchMode) return;
+      if (longPressTriggeredRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        longPressTriggeredRef.current = false;
+        movedRef.current = false;
+        return;
+      }
+      if (movedRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        movedRef.current = false;
+      }
+    },
+    [isTouchMode]
+  );
+
+  const handleContextMenu = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (isTouchMode) {
+        e.preventDefault();
+      }
+    },
+    [isTouchMode]
+  );
 
   const trimmedImage = image?.trim() ?? "";
   const resolvedImage = trimmedImage ? withBasePath(trimmedImage) : "";
@@ -201,27 +316,46 @@ export function TornPaperCard({
         ? `${floatDelaySec}s`
         : undefined;
 
-  const floatStyle = {
-    ["--paper-float-duration" as string]: `${duration}s`,
-    animationDelay,
-  } satisfies CSSProperties;
+  const wrapperStyle: CSSProperties = isTouchMode
+    ? {
+        WebkitTouchCallout: "none",
+        WebkitUserSelect: "none",
+        userSelect: "none",
+      }
+    : {
+        ["--paper-float-duration" as string]: `${duration}s`,
+        animationDelay,
+      };
 
   return (
-    /* Outer Wrapper: calm ambient float (pauses smoothly on hover/focus) */
+    /* Outer Wrapper: calm ambient float on desktop only; static with long-press state on mobile/touch */
     <div
-      style={floatStyle}
-      className={cn("group torn-paper-float relative w-full", className)}
+      style={wrapperStyle}
+      data-holding={isTouchMode && isHolding ? "true" : undefined}
+      onTouchStart={isTouchMode ? handleTouchStart : undefined}
+      onTouchMove={isTouchMode ? handleTouchMove : undefined}
+      onTouchEnd={isTouchMode ? handleTouchEndOrCancel : undefined}
+      onTouchCancel={isTouchMode ? handleTouchEndOrCancel : undefined}
+      onClick={isTouchMode ? handleClick : undefined}
+      onContextMenu={isTouchMode ? handleContextMenu : undefined}
+      className={cn(
+        "group relative w-full",
+        isTouchMode ? "select-none touch-callout-none" : "torn-paper-float",
+        className
+      )}
     >
       {/* Motion & Shadow Stack Layer: drop-shadow hugs the irregular torn polygon */}
       <div
         className={cn(
           "relative isolate w-full text-neutral-900",
           "transition-[transform,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          "group-hover:scale-[1.03] group-focus-within:scale-[1.03]",
           "[filter:drop-shadow(0_10px_22px_rgba(15,23,42,0.12))_drop-shadow(0_2px_5px_rgba(15,23,42,0.08))]",
-          "group-hover:[filter:drop-shadow(0_16px_28px_rgba(15,23,42,0.16))_drop-shadow(0_4px_8px_rgba(15,23,42,0.1))]",
           "dark:[filter:drop-shadow(0_22px_36px_rgba(0,0,0,0.62))_drop-shadow(0_6px_12px_rgba(0,0,0,0.45))]",
-          "dark:group-hover:[filter:drop-shadow(0_28px_44px_rgba(0,0,0,0.72))_drop-shadow(0_8px_16px_rgba(0,0,0,0.52))]"
+          !isTouchMode &&
+            "[@media(hover:hover)]:group-hover:scale-[1.03] [@media(hover:hover)]:group-focus-visible:scale-[1.03] [@media(hover:hover)]:group-hover:[filter:drop-shadow(0_16px_28px_rgba(15,23,42,0.16))_drop-shadow(0_4px_8px_rgba(15,23,42,0.1))] dark:[@media(hover:hover)]:group-hover:[filter:drop-shadow(0_28px_44px_rgba(0,0,0,0.72))_drop-shadow(0_8px_16px_rgba(0,0,0,0.52))]",
+          isTouchMode &&
+            isHolding &&
+            "scale-[1.02] [filter:drop-shadow(0_16px_28px_rgba(15,23,42,0.16))_drop-shadow(0_4px_8px_rgba(15,23,42,0.1))] dark:[filter:drop-shadow(0_28px_44px_rgba(0,0,0,0.72))_drop-shadow(0_8px_16px_rgba(0,0,0,0.52))]"
         )}
       >
         {/* Clipped Paper Surface: torn edges clip both paper background and full-bleed top media */}
@@ -265,7 +399,10 @@ export function TornPaperCard({
                   decoding="async"
                   onLoad={() => setFailedImageSrc(null)}
                   onError={() => setFailedImageSrc(resolvedImage)}
-                  className="block h-full w-full object-cover select-none"
+                  className={cn(
+                    "block h-full w-full object-cover select-none",
+                    isTouchMode && "pointer-events-none touch-callout-none"
+                  )}
                 />
               ) : (
                 <TechnicalCoverPlaceholder variant={variant} />
