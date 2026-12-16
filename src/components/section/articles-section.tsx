@@ -108,10 +108,13 @@ export default function ArticlesSection() {
   const isReducedMotionRef = useRef(false);
   const manualPauseUntilRef = useRef(0);
 
-  const subPixelAccRef = useRef(0);
-  const expectingProgrammaticScrollRef = useRef(false);
-  const lastProgrammaticScrollLeftRef = useRef(0);
+  // JS-owned floating-point scroll position so sub-pixel accumulation and iOS Safari
+  // async compositor read-backs never stall auto-scrolling at 60Hz or 120Hz.
+  const virtualScrollLeftRef = useRef(0);
+  const lastWrittenScrollLeftRef = useRef(0);
+  const lastProgrammaticWriteTimeRef = useRef(0);
   const prevScrollLeftRef = useRef(0);
+  const touchStartScrollLeftRef = useRef(0);
   const suppressNextClickRef = useRef(false);
 
   const dragStateRef = useRef({
@@ -124,8 +127,17 @@ export default function ArticlesSection() {
 
   const [isDragging, setIsDragging] = useState(false);
 
-  const pauseForManualInteraction = useCallback(() => {
-    manualPauseUntilRef.current = performance.now() + MANUAL_SCROLL_RESUME_DELAY_MS;
+  const pauseForManualInteraction = useCallback(
+    (durationMs = MANUAL_SCROLL_RESUME_DELAY_MS) => {
+      manualPauseUntilRef.current = performance.now() + durationMs;
+    },
+    []
+  );
+
+  const syncScrollRefs = useCallback((pos: number) => {
+    virtualScrollLeftRef.current = pos;
+    lastWrittenScrollLeftRef.current = pos;
+    prevScrollLeftRef.current = pos;
   }, []);
 
   const measureSingleSetWidth = useCallback(() => {
@@ -179,7 +191,7 @@ export default function ArticlesSection() {
     [getWrapBounds]
   );
 
-  // Delta-time rAF continuous auto-scroll (consistent across 60Hz, 120Hz, and iOS Safari)
+  // Delta-time rAF continuous auto-scroll (consistent across 60Hz, 120Hz, and mobile browsers)
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
@@ -192,6 +204,8 @@ export default function ArticlesSection() {
     mediaQuery.addEventListener("change", handleMotionChange);
 
     measureSingleSetWidth();
+    syncScrollRefs(el.scrollLeft);
+
     const resizeObserver = new ResizeObserver(measureSingleSetWidth);
     if (firstSetRef.current) resizeObserver.observe(firstSetRef.current);
     resizeObserver.observe(el);
@@ -205,6 +219,7 @@ export default function ArticlesSection() {
       }
       if (isTouchingRef.current) {
         isTouchingRef.current = false;
+        syncScrollRefs(el.scrollLeft);
       }
     };
 
@@ -226,7 +241,6 @@ export default function ArticlesSection() {
     let lastTime = performance.now();
 
     const tick = () => {
-      // Use performance.now() consistently (avoids WebKit rAF vs performance.now clock skew)
       const now = performance.now();
       const dtMs = Math.min(Math.max(now - lastTime, 0), MAX_FRAME_DELTA_MS);
       lastTime = now;
@@ -244,19 +258,23 @@ export default function ArticlesSection() {
         document.hidden ||
         now < manualPauseUntilRef.current;
 
-      if (!isPaused && singleSetWidthRef.current > 0) {
-        subPixelAccRef.current += (AUTO_SCROLL_SPEED_PX_PER_SEC * dtMs) / 1000;
-        const wholePx = Math.trunc(subPixelAccRef.current);
-        if (wholePx !== 0) {
-          subPixelAccRef.current -= wholePx;
-          expectingProgrammaticScrollRef.current = true;
-          el.scrollLeft += wholePx;
-          wrapScroll(el, false);
-          lastProgrammaticScrollLeftRef.current = el.scrollLeft;
-          prevScrollLeftRef.current = el.scrollLeft;
+      const setWidth = singleSetWidthRef.current;
+      if (!isPaused && setWidth > 0 && el.scrollWidth > el.clientWidth) {
+        let nextPos =
+          virtualScrollLeftRef.current + (AUTO_SCROLL_SPEED_PX_PER_SEC * dtMs) / 1000;
+        const { highThreshold } = getWrapBounds(el);
+        if (highThreshold > 0 && nextPos >= highThreshold) {
+          nextPos -= setWidth;
         }
-      } else {
-        subPixelAccRef.current = 0;
+        virtualScrollLeftRef.current = nextPos;
+
+        const targetPx = Math.floor(nextPos);
+        if (targetPx !== lastWrittenScrollLeftRef.current) {
+          lastWrittenScrollLeftRef.current = targetPx;
+          lastProgrammaticWriteTimeRef.current = now;
+          el.scrollLeft = targetPx;
+          prevScrollLeftRef.current = targetPx;
+        }
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -275,7 +293,7 @@ export default function ArticlesSection() {
       window.removeEventListener("blur", resetTransientInteraction);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [measureSingleSetWidth, wrapScroll]);
+  }, [getWrapBounds, measureSingleSetWidth, syncScrollRefs]);
 
   const handleTrackPointerEnter = useCallback((e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse") {
@@ -296,7 +314,6 @@ export default function ArticlesSection() {
   }, []);
 
   const handleFocus = useCallback((e: FocusEvent<HTMLDivElement>) => {
-    // Only pause on keyboard focus so mobile taps don't leave focus-pause stuck
     if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
       isFocusedRef.current = true;
     }
@@ -309,15 +326,27 @@ export default function ArticlesSection() {
   }, []);
 
   const handleTouchStart = useCallback(() => {
+    const el = scrollContainerRef.current;
     isTouchingRef.current = true;
     isHoveredRef.current = false;
-    pauseForManualInteraction();
-  }, [pauseForManualInteraction]);
+    if (el) {
+      touchStartScrollLeftRef.current = el.scrollLeft;
+      syncScrollRefs(el.scrollLeft);
+    }
+  }, [syncScrollRefs]);
 
   const handleTouchEnd = useCallback(() => {
+    const el = scrollContainerRef.current;
     isTouchingRef.current = false;
-    pauseForManualInteraction();
-  }, [pauseForManualInteraction]);
+    if (el) {
+      const movedHorizontally =
+        Math.abs(el.scrollLeft - touchStartScrollLeftRef.current) > 2;
+      syncScrollRefs(el.scrollLeft);
+      if (movedHorizontally) {
+        pauseForManualInteraction();
+      }
+    }
+  }, [pauseForManualInteraction, syncScrollRefs]);
 
   const handleWheel = useCallback(
     (e: WheelEvent<HTMLDivElement>) => {
@@ -337,51 +366,55 @@ export default function ArticlesSection() {
         el.scrollLeft <= Math.max(2, lowThreshold) &&
         el.scrollLeft + setWidth <= maxScroll
       ) {
-        expectingProgrammaticScrollRef.current = true;
+        lastProgrammaticWriteTimeRef.current = performance.now();
         el.scrollLeft += setWidth;
-        lastProgrammaticScrollLeftRef.current = el.scrollLeft;
-        prevScrollLeftRef.current = el.scrollLeft;
+        syncScrollRefs(el.scrollLeft);
       }
     },
-    [getWrapBounds, pauseForManualInteraction]
+    [getWrapBounds, pauseForManualInteraction, syncScrollRefs]
   );
 
   const handleScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
 
+    const now = performance.now();
     const current = el.scrollLeft;
+
+    // Ignore scroll events triggered by our own rAF auto-scroll writes (including
+    // delayed or duplicate trailing scroll events on iOS Safari).
+    const isRecentProgrammaticWrite =
+      now - lastProgrammaticWriteTimeRef.current < 150;
     if (
-      expectingProgrammaticScrollRef.current &&
-      Math.abs(current - lastProgrammaticScrollLeftRef.current) <= 1.5
+      !isTouchingRef.current &&
+      !isMouseDownRef.current &&
+      Math.abs(current - lastWrittenScrollLeftRef.current) <=
+        (isRecentProgrammaticWrite ? 8 : 4)
     ) {
-      expectingProgrammaticScrollRef.current = false;
       prevScrollLeftRef.current = current;
       return;
     }
-    expectingProgrammaticScrollRef.current = false;
 
     const scrollingBackward = current < prevScrollLeftRef.current;
     pauseForManualInteraction();
 
-    // Avoid mutating scrollLeft mid-touch on iOS Safari (interrupts native touch drag);
-    // wrap smoothly once finger lifts / during coasting or desktop scrolling.
+    // Avoid mutating scrollLeft mid-touch on iOS Safari (interrupts native touch drag)
     if (!isTouchingRef.current) {
       wrapScroll(el, scrollingBackward);
       if (el.scrollLeft !== current) {
-        expectingProgrammaticScrollRef.current = true;
-        lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+        lastProgrammaticWriteTimeRef.current = now;
       }
     }
-    prevScrollLeftRef.current = el.scrollLeft;
-  }, [pauseForManualInteraction, wrapScroll]);
+
+    syncScrollRefs(el.scrollLeft);
+  }, [pauseForManualInteraction, syncScrollRefs, wrapScroll]);
 
   const handlePointerDown = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
       const el = scrollContainerRef.current;
       if (!el) return;
 
-      // Only track mouse drag here; native touch gestures are handled by browser + touch events
+      // Only handle desktop mouse drag here; native touch scrolling uses browser + touch events
       if (e.pointerType !== "mouse" || e.button !== 0) return;
 
       isMouseDownRef.current = true;
@@ -432,12 +465,11 @@ export default function ArticlesSection() {
         }
       }
 
-      expectingProgrammaticScrollRef.current = true;
+      lastProgrammaticWriteTimeRef.current = performance.now();
       el.scrollLeft = Math.max(0, nextScrollLeft);
-      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
-      prevScrollLeftRef.current = el.scrollLeft;
+      syncScrollRefs(el.scrollLeft);
     },
-    [getWrapBounds]
+    [getWrapBounds, syncScrollRefs]
   );
 
   const finishPointerDrag = useCallback(
@@ -455,6 +487,9 @@ export default function ArticlesSection() {
 
       if (didDrag) {
         setIsDragging(false);
+        if (el) {
+          syncScrollRefs(el.scrollLeft);
+        }
         pauseForManualInteraction();
         if (el && el.hasPointerCapture(e.pointerId)) {
           try {
@@ -463,13 +498,12 @@ export default function ArticlesSection() {
             // Ignore release errors
           }
         }
-        // Clear click suppression after the current event tick in case no click fires
         window.setTimeout(() => {
           suppressNextClickRef.current = false;
         }, 0);
       }
     },
-    [pauseForManualInteraction]
+    [pauseForManualInteraction, syncScrollRefs]
   );
 
   const handleClickCapture = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -509,7 +543,7 @@ export default function ArticlesSection() {
             ref={scrollContainerRef}
             role="region"
             aria-label="Technical articles horizontal carousel"
-            style={{ touchAction: "pan-x pan-y", WebkitOverflowScrolling: "touch" }}
+            style={{ touchAction: "pan-x pan-y" }}
             onPointerEnter={handleTrackPointerEnter}
             onPointerLeave={handleTrackPointerLeave}
             onFocus={handleFocus}
