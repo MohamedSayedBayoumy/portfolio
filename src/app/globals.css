@@ -116,6 +116,11 @@
     @apply border-border;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -259,4 +264,42 @@
 @media (prefers-reduced-motion: reduce) {
   .ambient-enter { animation: none; opacity: 1; }
   .ambient-float-a, .ambient-float-b, .ambient-float-c { animation: none; will-change: auto; }
+}
+
+/* Calm ambient float for torn-paper article cards */
+@keyframes torn-paper-float {
+  0%, 100% { transform: translate3d(0, -5px, 0) rotate(-0.5deg); }
+  50% { transform: translate3d(0, 5px, 0) rotate(0.5deg); }
+}
+.torn-paper-float {
+  animation: torn-paper-float var(--paper-float-duration, 4.8s) ease-in-out infinite;
+  will-change: transform;
+}
+.torn-paper-float:hover,
+.torn-paper-float:focus-within,
+.group:focus-within .torn-paper-float {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .torn-paper-float {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Hide native scrollbars on horizontal marquee tracks */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft edge fades for full-width articles marquee on sm+ viewports */
+@media (min-width: 640px) {
+  .articles-marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
 }

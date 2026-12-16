@@ -6,6 +6,7 @@ import { DATA } from "@/data/resume";
 import { withBasePath } from "@/lib/utils";
 import Markdown from "react-markdown";
 import { AmbientBackground } from "@/components/ambient-background";
+import ArticlesSection from "@/components/section/articles-section";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -145,6 +146,18 @@ export default function Page() {
         </BlurFade>
       </section>
 
+      <section id="articles" data-ambient-section="articles" className="scroll-mt-12 sm:scroll-mt-16">
+        <BlurFade delay={BLUR_FADE_DELAY * 10}>
+          <ArticlesSection />
+        </BlurFade>
+      </section>
+
+       <section id="contact">
+        <BlurFade delay={BLUR_FADE_DELAY * 14}>
+          <ContactSection />
+        </BlurFade>
+      </section>
+
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
@@ -187,11 +200,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 14}>
-          <ContactSection />
-        </BlurFade>
-      </section>
+     
     </main>
     </>
   );

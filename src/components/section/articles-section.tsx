@@ -1,0 +1,540 @@
+"use client";
+
+import { TornPaperCard, type TornPaperVariant } from "@/components/torn-paper-card";
+import { ARTICLES, type ArticleItem } from "@/data/articles";
+import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type PointerEvent,
+  type WheelEvent,
+} from "react";
+
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 38;
+const MAX_FRAME_DELTA_MS = 50;
+const MANUAL_SCROLL_RESUME_DELAY_MS = 1200;
+const DRAG_THRESHOLD_PX = 6;
+
+interface ArticleMarqueeCardProps {
+  article: ArticleItem;
+  index: number;
+  isDuplicate?: boolean;
+  isDragging: boolean;
+  onCardPointerEnter: (e: PointerEvent<HTMLElement>) => void;
+}
+
+function ArticleMarqueeCard({
+  article,
+  index,
+  isDuplicate = false,
+  isDragging,
+  onCardPointerEnter,
+}: ArticleMarqueeCardProps) {
+  const variant = (index % 3) as TornPaperVariant;
+
+  return (
+    <article
+      className="w-[290px] sm:w-[320px] shrink-0"
+      onPointerEnter={onCardPointerEnter}
+    >
+      <a
+        href={article.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={isDuplicate ? -1 : undefined}
+        draggable={false}
+        className={cn(
+          "group block w-full select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-sm",
+          isDragging ? "cursor-grabbing" : "cursor-pointer"
+        )}
+      >
+        <TornPaperCard
+          variant={variant}
+          image={article.image}
+          title={article.title}
+          floatDelayMs={index * 650}
+        >
+          <div className="flex flex-col gap-3.5 sm:gap-4">
+            {/* Title & Hover-Expandable Description Preview */}
+            <div className="flex flex-col">
+              <h3 className="text-base sm:text-[17px] font-bold tracking-tight leading-snug text-neutral-900">
+                {article.title}
+              </h3>
+
+              <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mt-2.5 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:mt-2.5 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+                <div className="overflow-hidden">
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
+                    {article.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Meta & Read Cue */}
+            <div className="mt-1 flex items-center justify-between gap-2.5 border-t border-neutral-900/10 pt-3">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono text-neutral-600">
+                {article.hashtags.map((tag) => (
+                  <span key={tag} className="truncate">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-neutral-900/15 bg-neutral-900/[0.04] px-2.5 py-1.5 text-[11px] font-semibold text-neutral-900 transition-colors duration-200 group-hover:bg-neutral-900 group-hover:text-[#F6F2E9] group-focus-within:bg-neutral-900 group-focus-within:text-[#F6F2E9]">
+                Read article
+                <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </div>
+        </TornPaperCard>
+      </a>
+    </article>
+  );
+}
+
+export default function ArticlesSection() {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const firstSetRef = useRef<HTMLDivElement | null>(null);
+  const secondSetRef = useRef<HTMLDivElement | null>(null);
+
+  const singleSetWidthRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const isFocusedRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const isPointerDownRef = useRef(false);
+  const isReducedMotionRef = useRef(false);
+  const manualPauseUntilRef = useRef(0);
+
+  const subPixelAccRef = useRef(0);
+  const expectingProgrammaticScrollRef = useRef(false);
+  const lastProgrammaticScrollLeftRef = useRef(0);
+  const prevScrollLeftRef = useRef(0);
+  const suppressNextClickRef = useRef(false);
+
+  const dragStateRef = useRef({
+    active: false,
+    hasDragged: false,
+    pointerId: -1,
+    startX: 0,
+    startScrollLeft: 0,
+  });
+
+  const [isDragging, setIsDragging] = useState(false);
+
+  const pauseForManualInteraction = useCallback(() => {
+    manualPauseUntilRef.current = performance.now() + MANUAL_SCROLL_RESUME_DELAY_MS;
+  }, []);
+
+  const measureSingleSetWidth = useCallback(() => {
+    const first = firstSetRef.current;
+    const second = secondSetRef.current;
+    if (!first || !second) return;
+
+    const distance = second.offsetLeft - first.offsetLeft;
+    if (distance > 0) {
+      singleSetWidthRef.current = distance;
+    }
+  }, []);
+
+  const getWrapBounds = useCallback((el: HTMLDivElement) => {
+    const setWidth = singleSetWidthRef.current;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (setWidth <= 0 || maxScroll < setWidth) {
+      return { setWidth, maxScroll, lowThreshold: 0, highThreshold: setWidth };
+    }
+    const slack = maxScroll - setWidth;
+    const lowThreshold = Math.min(40, Math.floor(slack / 3));
+    const highThreshold = setWidth + Math.min(80, Math.floor((slack * 2) / 3));
+    return { setWidth, maxScroll, lowThreshold, highThreshold };
+  }, []);
+
+  const wrapScroll = useCallback(
+    (el: HTMLDivElement, allowLowWrap: boolean) => {
+      const { setWidth, maxScroll, lowThreshold, highThreshold } = getWrapBounds(el);
+      if (setWidth <= 0) return;
+
+      if (el.scrollLeft >= highThreshold && highThreshold > 0) {
+        el.scrollLeft -= setWidth;
+      } else if (
+        allowLowWrap &&
+        lowThreshold > 0 &&
+        el.scrollLeft < lowThreshold &&
+        el.scrollLeft + setWidth <= maxScroll
+      ) {
+        el.scrollLeft += setWidth;
+      }
+    },
+    [getWrapBounds]
+  );
+
+  // Delta-time rAF continuous auto-scroll (consistent across 60Hz & 120Hz+)
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    isReducedMotionRef.current = mediaQuery.matches;
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      isReducedMotionRef.current = event.matches;
+    };
+    mediaQuery.addEventListener("change", handleMotionChange);
+
+    measureSingleSetWidth();
+    const resizeObserver = new ResizeObserver(measureSingleSetWidth);
+    if (firstSetRef.current) resizeObserver.observe(firstSetRef.current);
+    resizeObserver.observe(el);
+
+    const handleWindowPointerUp = () => {
+      if (dragStateRef.current.active || isPointerDownRef.current) {
+        dragStateRef.current.active = false;
+        isPointerDownRef.current = false;
+        setIsDragging(false);
+      }
+    };
+    window.addEventListener("pointerup", handleWindowPointerUp);
+    window.addEventListener("blur", handleWindowPointerUp);
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dtMs = Math.min(Math.max(now - lastTime, 0), MAX_FRAME_DELTA_MS);
+      lastTime = now;
+
+      const isPaused =
+        isReducedMotionRef.current ||
+        isHoveredRef.current ||
+        isFocusedRef.current ||
+        isTouchingRef.current ||
+        isPointerDownRef.current ||
+        document.hidden ||
+        now < manualPauseUntilRef.current;
+
+      if (!isPaused && singleSetWidthRef.current > 0) {
+        subPixelAccRef.current += (AUTO_SCROLL_SPEED_PX_PER_SEC * dtMs) / 1000;
+        const wholePx = Math.trunc(subPixelAccRef.current);
+        if (wholePx !== 0) {
+          subPixelAccRef.current -= wholePx;
+          expectingProgrammaticScrollRef.current = true;
+          el.scrollLeft += wholePx;
+          wrapScroll(el, false);
+          lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+          prevScrollLeftRef.current = el.scrollLeft;
+        }
+      } else {
+        subPixelAccRef.current = 0;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      mediaQuery.removeEventListener("change", handleMotionChange);
+      window.removeEventListener("pointerup", handleWindowPointerUp);
+      window.removeEventListener("blur", handleWindowPointerUp);
+    };
+  }, [measureSingleSetWidth, wrapScroll]);
+
+  const handleTrackPointerEnter = useCallback((e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "touch") {
+      isHoveredRef.current = true;
+    }
+  }, []);
+
+  const handleTrackPointerLeave = useCallback((e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "touch") {
+      isHoveredRef.current = false;
+    }
+  }, []);
+
+  const handleCardPointerEnter = useCallback((e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "touch") {
+      isHoveredRef.current = true;
+    }
+  }, []);
+
+  const handleFocus = useCallback(() => {
+    isFocusedRef.current = true;
+  }, []);
+
+  const handleBlur = useCallback((e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      isFocusedRef.current = false;
+    }
+  }, []);
+
+  const handleTouchStart = useCallback(() => {
+    isTouchingRef.current = true;
+    pauseForManualInteraction();
+
+    // If starting a touch swipe at the very left edge, silently shift by one copy
+    // so backward (left-to-right) swipes work seamlessly from frame 0.
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const { setWidth, maxScroll, lowThreshold } = getWrapBounds(el);
+    if (setWidth > 0 && lowThreshold > 0 && el.scrollLeft <= lowThreshold && el.scrollLeft + setWidth <= maxScroll) {
+      expectingProgrammaticScrollRef.current = true;
+      el.scrollLeft += setWidth;
+      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+      prevScrollLeftRef.current = el.scrollLeft;
+    }
+  }, [getWrapBounds, pauseForManualInteraction]);
+
+  const handleTouchEnd = useCallback(() => {
+    isTouchingRef.current = false;
+    isPointerDownRef.current = false;
+    pauseForManualInteraction();
+  }, [pauseForManualInteraction]);
+
+  const handleWheel = useCallback(
+    (e: WheelEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current;
+      if (!el) return;
+
+      const horizontalDelta =
+        Math.abs(e.deltaX) > 0 ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (horizontalDelta === 0) return;
+
+      pauseForManualInteraction();
+
+      const { setWidth, maxScroll, lowThreshold } = getWrapBounds(el);
+      if (
+        horizontalDelta < 0 &&
+        setWidth > 0 &&
+        el.scrollLeft <= Math.max(2, lowThreshold) &&
+        el.scrollLeft + setWidth <= maxScroll
+      ) {
+        expectingProgrammaticScrollRef.current = true;
+        el.scrollLeft += setWidth;
+        lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+        prevScrollLeftRef.current = el.scrollLeft;
+      }
+    },
+    [getWrapBounds, pauseForManualInteraction]
+  );
+
+  const handleScroll = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const current = el.scrollLeft;
+    if (
+      expectingProgrammaticScrollRef.current &&
+      Math.abs(current - lastProgrammaticScrollLeftRef.current) <= 1.5
+    ) {
+      expectingProgrammaticScrollRef.current = false;
+      prevScrollLeftRef.current = current;
+      return;
+    }
+    expectingProgrammaticScrollRef.current = false;
+
+    const scrollingBackward = current < prevScrollLeftRef.current;
+    pauseForManualInteraction();
+
+    wrapScroll(el, scrollingBackward);
+    if (el.scrollLeft !== current) {
+      expectingProgrammaticScrollRef.current = true;
+      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+    }
+    prevScrollLeftRef.current = el.scrollLeft;
+  }, [pauseForManualInteraction, wrapScroll]);
+
+  const handlePointerDown = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current;
+      if (!el) return;
+
+      isPointerDownRef.current = true;
+      pauseForManualInteraction();
+
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+      dragStateRef.current = {
+        active: true,
+        hasDragged: false,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startScrollLeft: el.scrollLeft,
+      };
+      suppressNextClickRef.current = false;
+    },
+    [pauseForManualInteraction]
+  );
+
+  const handlePointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current;
+      const drag = dragStateRef.current;
+      if (!el || !drag.active || e.pointerType !== "mouse") return;
+
+      const dx = e.clientX - drag.startX;
+      if (!drag.hasDragged) {
+        if (Math.abs(dx) < DRAG_THRESHOLD_PX) return;
+        drag.hasDragged = true;
+        suppressNextClickRef.current = true;
+        setIsDragging(true);
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if capture is unsupported or pointer already ended
+        }
+      }
+
+      const { setWidth, maxScroll, lowThreshold, highThreshold } = getWrapBounds(el);
+      let nextScrollLeft = drag.startScrollLeft - dx;
+
+      if (setWidth > 0 && maxScroll >= setWidth) {
+        while (nextScrollLeft < lowThreshold && nextScrollLeft + setWidth <= maxScroll) {
+          nextScrollLeft += setWidth;
+          drag.startScrollLeft += setWidth;
+        }
+        while (highThreshold > 0 && nextScrollLeft >= highThreshold) {
+          nextScrollLeft -= setWidth;
+          drag.startScrollLeft -= setWidth;
+        }
+      }
+
+      expectingProgrammaticScrollRef.current = true;
+      el.scrollLeft = Math.max(0, nextScrollLeft);
+      lastProgrammaticScrollLeftRef.current = el.scrollLeft;
+      prevScrollLeftRef.current = el.scrollLeft;
+    },
+    [getWrapBounds]
+  );
+
+  const finishPointerDrag = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current;
+      const drag = dragStateRef.current;
+      isPointerDownRef.current = false;
+
+      if (!drag.active) return;
+      const didDrag = drag.hasDragged;
+      drag.active = false;
+      drag.hasDragged = false;
+
+      if (didDrag) {
+        setIsDragging(false);
+        pauseForManualInteraction();
+        if (el && el.hasPointerCapture(e.pointerId)) {
+          try {
+            el.releasePointerCapture(e.pointerId);
+          } catch {
+            // Ignore release errors
+          }
+        }
+        // Clear click suppression after the current event tick in case no click fires
+        window.setTimeout(() => {
+          suppressNextClickRef.current = false;
+        }, 0);
+      }
+    },
+    [pauseForManualInteraction]
+  );
+
+  const handleClickCapture = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, []);
+
+  return (
+    <div className="flex min-h-0 flex-col gap-y-2">
+      {/* Section Header: stays centered at standard max-w-2xl page width */}
+      <div className="flex flex-col items-center justify-center gap-y-4">
+        <div className="flex w-full items-center">
+          <div className="h-px flex-1 bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
+          <div className="z-10 rounded-xl border bg-primary px-4 py-1">
+            <span className="text-sm font-medium text-background">Articles</span>
+          </div>
+          <div className="h-px flex-1 bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
+        </div>
+        <div className="flex flex-col items-center justify-center gap-y-2.5 text-center">
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
+            Technical Writing
+          </h2>
+          <p className="max-w-lg text-balance text-sm text-muted-foreground sm:text-base">
+            Deep dives into architecture, system design, concurrency, and production
+            engineering.
+          </p>
+        </div>
+      </div>
+
+      {/* Full-Viewport Breakout Infinite Marquee Strip */}
+      <div className="pointer-events-none relative ml-[calc(50%-50vw)] w-screen -mb-14 sm:-mb-16">
+        <div className="articles-marquee-mask w-full">
+          <div
+            ref={scrollContainerRef}
+            role="region"
+            aria-label="Technical articles horizontal carousel"
+            onPointerEnter={handleTrackPointerEnter}
+            onPointerLeave={handleTrackPointerLeave}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
+            onWheel={handleWheel}
+            onScroll={handleScroll}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishPointerDrag}
+            onPointerCancel={finishPointerDrag}
+            onLostPointerCapture={finishPointerDrag}
+            onClickCapture={handleClickCapture}
+            onDragStart={(e) => e.preventDefault()}
+            className={cn(
+              "no-scrollbar w-full overflow-x-auto overflow-y-hidden pt-8 pb-14 sm:pt-10 sm:pb-16 select-none",
+              isDragging ? "cursor-grabbing" : "cursor-grab"
+            )}
+          >
+            <div className="pointer-events-auto flex w-max flex-nowrap items-start gap-7">
+              {/* Primary Accessible Copy */}
+              <div
+                ref={firstSetRef}
+                className="flex shrink-0 flex-nowrap items-start gap-7"
+              >
+                {ARTICLES.map((article, index) => (
+                  <ArticleMarqueeCard
+                    key={article.id}
+                    article={article}
+                    index={index}
+                    isDragging={isDragging}
+                    onCardPointerEnter={handleCardPointerEnter}
+                  />
+                ))}
+              </div>
+
+              {/* Seamless Duplicate Copy for Infinite Loop */}
+              <div
+                ref={secondSetRef}
+                aria-hidden="true"
+                className="flex shrink-0 flex-nowrap items-start gap-7"
+              >
+                {ARTICLES.map((article, index) => (
+                  <ArticleMarqueeCard
+                    key={`${article.id}-duplicate`}
+                    article={article}
+                    index={index}
+                    isDuplicate
+                    isDragging={isDragging}
+                    onCardPointerEnter={handleCardPointerEnter}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

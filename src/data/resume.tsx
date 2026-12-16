@@ -40,7 +40,7 @@ export const DATA = {
   ] as readonly { category: string; items: readonly string[] }[],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
+    { href: "/#articles", icon: NotebookIcon, label: "Articles" },
   ],
   contact: {
     email: "mohamedsayedbayoumy639@gmail.com",
