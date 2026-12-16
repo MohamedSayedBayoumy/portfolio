@@ -56,7 +56,7 @@ export const ARTICLES: ArticleItem[] = [
       "Hardcoded cache TTLs leave data stale or waste bandwidth. Here’s how Cache-Control and ETag let the server decide what to refetch.",
     url: "https://www.linkedin.com/pulse/server-controlled-caching-mobile-mohamed-sayed-bayoumy-kye4f/",
     hashtags: ["#MobileDevelopment", "#Caching"],
-    image: "", // e.g. "/articles/server-controlled-caching.webp" (resolved via withBasePath)
+    image: "/articles/cache.jpeg", // e.g. "/articles/server-controlled-caching.webp" (resolved via withBasePath)
   },
   {
     id: "use-cases-clean-architecture",
@@ -65,7 +65,7 @@ export const ARTICLES: ArticleItem[] = [
       "Skipping use cases leaks business rules straight into your UI layer. Here’s how keeping each action in the domain layer keeps logic clean and testable.",
     url: "https://www.linkedin.com/pulse/use-cases-clean-architecture-mohamed-sayed-bayoumy-vhedf/",
     hashtags: ["#CleanArchitecture", "#Flutter"],
-    image: "", // e.g. "/articles/use-cases-clean-architecture.webp" (resolved via withBasePath)
+    image: "/articles/useCase.jpeg", // e.g. "/articles/use-cases-clean-architecture.webp" (resolved via withBasePath)
   },
   {
     id: "code-review-checklist",
@@ -83,6 +83,6 @@ export const ARTICLES: ArticleItem[] = [
       "Full-resolution images quietly blow up RAM by their decoded bitmap size, causing jank and crashes. Let’s fix it with display-size decoding and cache control.",
     url: "https://www.linkedin.com/pulse/flutter-images-kill-memory-how-fix-mohamed-sayed-bayoumy-gmkyf/",
     hashtags: ["#Flutter", "#Performance"],
-    image: "", // e.g. "/articles/flutter-images-memory.webp" (resolved via withBasePath)
+    image: "/articles/image_artical.jpeg", // e.g. "/articles/flutter-images-memory.webp" (resolved via withBasePath)
   },
 ];
