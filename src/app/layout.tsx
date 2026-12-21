@@ -9,8 +9,12 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
+const PORTFOLIO_SITE_URL = "https://mohamedsayedbayoumy.github.io/portfolio/";
+const PORTFOLIO_OG_IMAGE_URL =
+  "https://mohamedsayedbayoumy.github.io/portfolio/og-preview.jpg";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
+  metadataBase: new URL(PORTFOLIO_SITE_URL),
   title: {
     default: DATA.name,
     template: `%s | ${DATA.name}`,
@@ -19,10 +23,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${DATA.name}`,
     description: DATA.description,
-    url: DATA.url,
+    url: PORTFOLIO_SITE_URL,
     siteName: `${DATA.name}`,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: PORTFOLIO_OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Mohamed Sayed Bayoumy — Portfolio",
+        type: "image/jpeg",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -36,8 +49,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
     card: "summary_large_image",
+    title: `${DATA.name}`,
+    description: DATA.description,
+    images: [PORTFOLIO_OG_IMAGE_URL],
   },
   verification: {
     google: "",
